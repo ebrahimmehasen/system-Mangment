@@ -179,7 +179,7 @@ function Header({ meta, stamp }: { meta: PdfMeta; stamp: string }) {
         {/* eslint-disable-next-line jsx-a11y/alt-text */}
         <Image src={MARK} style={styles.brandMark} />
         <Text style={styles.brandName}>
-          404 <Text style={styles.brandNameBlue}>LAGEND</Text>
+          404 <Text style={styles.brandNameBlue}>LEGEND</Text>
         </Text>
       </View>
       <View style={styles.headerMeta}>
@@ -241,9 +241,9 @@ function ReportsDocument({ meta, tables }: { meta: PdfMeta; tables: ReportTable[
   return (
     <Document
       title={meta.docTitle}
-      author="404 LAGEND"
-      creator="404 LAGEND"
-      producer="404 LAGEND"
+      author="404 LEGEND"
+      creator="404 LEGEND"
+      producer="404 LEGEND"
     >
       <Page size="A4" style={styles.page}>
         {/* eslint-disable-next-line jsx-a11y/alt-text */}
@@ -302,7 +302,7 @@ function EmployeeDocument({ input }: { input: EmployeePdfInput }) {
   const meta: PdfMeta = { docTitle: title, period: "—", generatedAt: d };
 
   return (
-    <Document title={title} author="404 LAGEND" creator="404 LAGEND" producer="404 LAGEND">
+    <Document title={title} author="404 LEGEND" creator="404 LEGEND" producer="404 LEGEND">
       <Page size="A4" style={styles.page}>
         {/* eslint-disable-next-line jsx-a11y/alt-text */}
         <Image src={WATERMARK} style={styles.watermark} fixed />

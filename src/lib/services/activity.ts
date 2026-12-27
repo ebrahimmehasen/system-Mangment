@@ -45,7 +45,9 @@ export function buildActivityFeed(input: {
     items.push({
       id: `pay-${p.id}`,
       at: p.createdAt,
-      text: `تم استلام ${formatOriginalWithEgp(p.amountOriginal, p.currency, p.amountEgp)} من العميل ${p.client.name} لمشروع ${p.project.name}`,
+      text: p.amountEgp.isNegative()
+        ? `تم إلغاء/استرجاع ${formatOriginalWithEgp(p.amountOriginal.abs(), p.currency, p.amountEgp.abs())} من دفعات العميل ${p.client.name} لمشروع ${p.project.name}`
+        : `تم استلام ${formatOriginalWithEgp(p.amountOriginal, p.currency, p.amountEgp)} من العميل ${p.client.name} لمشروع ${p.project.name}`,
       href: `/projects/${p.project.id}`,
     });
   }

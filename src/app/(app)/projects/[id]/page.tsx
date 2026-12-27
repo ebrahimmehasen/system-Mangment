@@ -13,6 +13,8 @@ import { StatusChanger } from "./StatusChanger";
 import { FileUploader } from "./FileUploader";
 import { DeleteFileButton } from "./DeleteFileButton";
 import { PaymentFormModal } from "@/components/finance/PaymentFormModal";
+import { PaymentReversalCell } from "@/components/finance/PaymentReversalCell";
+import { getReversedAmounts } from "@/lib/services/payment-reversals";
 import { ExpenseFormModal } from "@/components/finance/ExpenseFormModal";
 import { DeleteExpenseButton } from "@/components/finance/DeleteExpenseButton";
 import { MeetingsTable } from "@/components/calendar/MeetingsTable";
@@ -85,6 +87,7 @@ export default async function ProjectDetailsPage({
 
   const statuses = statusRows.map((s) => s.name);
   const methods = methodRows.map((m) => m.name);
+  const reversed = await getReversedAmounts(prisma, project.payments.map((p) => p.id));
   const f = computeProjectFinancials(project);
   const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium" });
 
@@ -292,12 +295,13 @@ export default async function ProjectDetailsPage({
                 <th className="px-4 py-3 font-medium">الطريقة</th>
                 <th className="px-4 py-3 font-medium">رقم مرجعي</th>
                 <th className="px-4 py-3 font-medium">ملاحظات</th>
+                <th className="px-4 py-3 font-medium">إجراءات</th>
               </tr>
             </thead>
             <tbody>
               {project.payments.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-foreground-muted">
+                  <td colSpan={6} className="px-4 py-8 text-center text-foreground-muted">
                     لا توجد مدفوعات بعد.
                   </td>
                 </tr>
@@ -311,6 +315,9 @@ export default async function ProjectDetailsPage({
                   <td className="px-4 py-3 text-foreground-muted">{p.method || "—"}</td>
                   <td className="px-4 py-3 text-foreground-muted">{p.referenceNumber || "—"}</td>
                   <td className="px-4 py-3 text-foreground-muted">{p.notes || "—"}</td>
+                  <td className="px-4 py-3">
+                    <PaymentReversalCell payment={p} reversed={reversed.get(p.id)} />
+                  </td>
                 </tr>
               ))}
             </tbody>

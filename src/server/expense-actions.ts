@@ -113,7 +113,7 @@ export async function createExpenseAction(
  * unit in the UI. Deleting an expense removes both (transaction cascades),
  * logged as `expense_deleted` — the audit log keeps the full history.
  * Payments have no delete: money received from a client is only ever
- * corrected via a future reversal, never erased.
+ * corrected via a reversal (reversePaymentAction), never erased.
  */
 export async function deleteExpenseAction(
   expenseId: string,

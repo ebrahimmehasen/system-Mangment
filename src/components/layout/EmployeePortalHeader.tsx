@@ -35,7 +35,7 @@ export function EmployeePortalHeader({
         <Link href="/employee" className="flex items-center gap-2">
           <Logo size={28} />
           <span dir="ltr" className="hidden text-sm font-semibold tracking-tight sm:block">
-            404 LAGEND
+            404 LEGEND
           </span>
         </Link>
         <nav className="flex flex-1 items-center gap-1 overflow-x-auto">

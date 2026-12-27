@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { sum } from "@/lib/money";
+import { isPastDay } from "@/lib/datetime";
 
 export type AlertSeverity = "danger" | "warning" | "info";
 
@@ -67,7 +68,7 @@ export function computeAlerts(input: {
 
   for (const p of input.projects) {
     if (p.expectedDeliveryDate && !NOT_ACTIONABLE.includes(p.status)) {
-      if (p.expectedDeliveryDate.getTime() < now.getTime()) {
+      if (isPastDay(p.expectedDeliveryDate, now)) {
         alerts.push({
           key: `delivery-overdue:${p.id}`,
           severity: "danger",
@@ -121,7 +122,7 @@ export function computeAlerts(input: {
 
   for (const ms of input.milestones) {
     if (ms.completedAt || !ms.dueDate) continue;
-    if (ms.dueDate.getTime() < now.getTime()) {
+    if (isPastDay(ms.dueDate, now)) {
       alerts.push({
         key: `milestone-overdue:${ms.id}`,
         severity: "danger",

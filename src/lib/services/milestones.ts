@@ -1,3 +1,5 @@
+import { isPastDay } from "@/lib/datetime";
+
 export interface MilestoneFormValues {
   title: string;
   description: string;
@@ -51,5 +53,5 @@ export function milestoneProgress(milestones: { completedAt: Date | null }[]): {
 }
 
 export function isOverdue(m: { dueDate: Date | null; completedAt: Date | null }, now = new Date()): boolean {
-  return !!m.dueDate && !m.completedAt && m.dueDate.getTime() < now.getTime();
+  return !!m.dueDate && !m.completedAt && isPastDay(m.dueDate, now);
 }

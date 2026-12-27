@@ -205,7 +205,7 @@ export async function createAdminAction(
   formData: FormData,
 ): Promise<ActionState> {
   // Only an existing signed-in admin may add another admin.
-  await requireAdmin();
+  const me = await requireAdmin();
 
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
@@ -234,10 +234,22 @@ export async function createAdminAction(
   }
 
   // The auth trigger mirrors into public.users; ensure name is set.
-  await prisma.user.upsert({
-    where: { id: data.user.id },
-    update: { name, role: "admin" },
-    create: { id: data.user.id, email, name, role: "admin" },
+  await prisma.$transaction(async (tx) => {
+    await tx.user.upsert({
+      where: { id: data.user.id },
+      update: { name, role: "admin" },
+      create: { id: data.user.id, email, name, role: "admin" },
+    });
+    await writeAuditLog(
+      {
+        userId: me.id,
+        action: "created",
+        entity: "admin_account",
+        entityId: data.user.id,
+        newValue: { name, email },
+      },
+      tx,
+    );
   });
 
   revalidatePath("/team");

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // exceljs -> unzipper has an optional require of the AWS SDK that the bundler cannot resolve.
+  serverExternalPackages: ["exceljs"],
   // Bundle the fonts + brand images used by the server-side PDF export
   // so they exist in the serverless function on Vercel.
   outputFileTracingIncludes: {

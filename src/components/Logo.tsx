@@ -19,7 +19,7 @@ export function Logo({
     return (
       <Image
         src="/brand/lockup-dark.png"
-        alt="404 LAGEND"
+        alt="404 LEGEND"
         width={Math.round(size * 3.4)}
         height={size}
         priority
@@ -31,7 +31,7 @@ export function Logo({
   return (
     <Image
       src="/brand/mark-512.png"
-      alt="404 LAGEND"
+      alt="404 LEGEND"
       width={size}
       height={size}
       priority

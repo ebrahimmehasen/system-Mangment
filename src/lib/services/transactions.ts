@@ -37,7 +37,7 @@ export function resolveEgp(
   return { rate, amountEgp: amountOriginal.mul(rate).toDecimalPlaces(2) };
 }
 
-function parseAmount(raw: string): { value: Prisma.Decimal; error?: string } {
+export function parseAmount(raw: string): { value: Prisma.Decimal; error?: string } {
   const t = raw.trim();
   if (!AMOUNT_RE.test(t)) {
     return { value: new Prisma.Decimal(0), error: "أدخل مبلغًا صحيحًا (حتى منزلتين عشريتين)." };

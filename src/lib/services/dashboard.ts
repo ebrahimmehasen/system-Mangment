@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { sum, toDecimal } from "@/lib/money";
+import { isPastDay } from "@/lib/datetime";
 
 const DAYS_SOON = 7;
 const ACTIVE_STATUS = "In Progress";
@@ -81,7 +82,7 @@ export function computeDashboard(input: {
 
     const notDone = !DONE_STATUSES.includes(p.status) && p.status !== "Cancelled";
     if (p.expectedDeliveryDate && notDone) {
-      if (p.expectedDeliveryDate.getTime() < now.getTime()) overdue++;
+      if (isPastDay(p.expectedDeliveryDate, now)) overdue++;
       else if (p.expectedDeliveryDate.getTime() <= soonCutoff.getTime()) dueSoon++;
     }
   }

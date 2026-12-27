@@ -6,6 +6,8 @@ import { Pagination } from "@/components/ui/Pagination";
 import { formatEgp, formatOriginalWithEgp } from "@/lib/money";
 import { sum } from "@/lib/money";
 import { PaymentFormModal } from "@/components/finance/PaymentFormModal";
+import { PaymentReversalCell } from "@/components/finance/PaymentReversalCell";
+import { getReversedAmounts } from "@/lib/services/payment-reversals";
 
 const PAGE_SIZE = 20;
 
@@ -39,6 +41,7 @@ export default async function PaymentsPage({
       prisma.payment.findMany({ select: { amountEgp: true } }),
     ]);
 
+  const reversed = await getReversedAmounts(prisma, payments.map((p) => p.id));
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const grandTotal = sum(allForTotal.map((p) => p.amountEgp));
   const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium" });
@@ -72,12 +75,13 @@ export default async function PaymentsPage({
                 <th className="px-4 py-3 font-medium">المبلغ</th>
                 <th className="px-4 py-3 font-medium">الطريقة</th>
                 <th className="px-4 py-3 font-medium">رقم مرجعي</th>
+                <th className="px-4 py-3 font-medium">إجراءات</th>
               </tr>
             </thead>
             <tbody>
               {payments.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-foreground-muted">
+                  <td colSpan={7} className="px-4 py-12 text-center text-foreground-muted">
                     لا توجد مدفوعات بعد.
                   </td>
                 </tr>
@@ -100,6 +104,9 @@ export default async function PaymentsPage({
                   </td>
                   <td className="px-4 py-3 text-foreground-muted">{p.method || "—"}</td>
                   <td className="px-4 py-3 text-foreground-muted">{p.referenceNumber || "—"}</td>
+                  <td className="px-4 py-3">
+                    <PaymentReversalCell payment={p} reversed={reversed.get(p.id)} />
+                  </td>
                 </tr>
               ))}
             </tbody>

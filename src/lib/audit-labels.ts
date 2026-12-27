@@ -8,6 +8,7 @@ export const AUDIT_ACTIONS: Record<string, string> = {
   file_uploaded: "رفع ملف",
   file_deleted: "حذف ملف",
   payment_created: "تسجيل دفعة",
+  payment_reversed: "إلغاء/استرجاع دفعة",
   expense_created: "تسجيل مصروف",
   expense_deleted: "حذف مصروف",
   postponed: "تأجيل تلقائي",

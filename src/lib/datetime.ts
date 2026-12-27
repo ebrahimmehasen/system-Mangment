@@ -52,6 +52,14 @@ export function ymdInTz(d: Date, tz: string = APP_TZ): string {
   return d.toLocaleString("sv-SE", { timeZone: tz }).slice(0, 10);
 }
 
+/**
+ * Whether a date-only column (@db.Date, stored as UTC midnight) is before today
+ * in Cairo. Something due today is not late yet.
+ */
+export function isPastDay(dateOnly: Date, now: Date = new Date()): boolean {
+  return dateOnly.toISOString().slice(0, 10) < ymdInTz(now);
+}
+
 const dayLabelFmt = new Intl.DateTimeFormat("ar-EG", {
   timeZone: APP_TZ,
   weekday: "long",

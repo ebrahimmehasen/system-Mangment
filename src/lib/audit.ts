@@ -11,6 +11,7 @@ type AuditAction =
   | "file_uploaded"
   | "file_deleted"
   | "payment_created"
+  | "payment_reversed"
   | "expense_created"
   | "expense_deleted"
   | "postponed"

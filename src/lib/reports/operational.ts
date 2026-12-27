@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
 import { sum, formatEgp } from "@/lib/money";
-import { ymdInTz } from "@/lib/datetime";
+import { isPastDay, ymdInTz } from "@/lib/datetime";
 import { resolveDateRange, dateWhere, type DateRange } from "@/lib/services/reports";
 import { actionLabel } from "@/lib/audit-labels";
 import { MEETING_STATUS_LABELS, MEETING_TYPE_LABELS } from "@/lib/services/meetings";
@@ -220,14 +220,14 @@ function buildProjectStatus(
       !DONE_STATUSES.has(p.status) &&
       p.status !== "Cancelled" &&
       p.expectedDeliveryDate != null &&
-      p.expectedDeliveryDate.getTime() < now.getTime(),
+      isPastDay(p.expectedDeliveryDate, now),
   ).length;
 
   const overdueMsProjects = new Set<string>();
   let milestonesDone = 0;
   for (const m of milestones) {
     if (m.completedAt) milestonesDone += 1;
-    else if (m.dueDate && m.dueDate.getTime() < now.getTime()) {
+    else if (m.dueDate && isPastDay(m.dueDate, now)) {
       overdueMsProjects.add(m.projectId);
     }
   }
@@ -345,7 +345,7 @@ function buildMilestones(
     } else if (
       !m.completedAt &&
       m.dueDate != null &&
-      m.dueDate.getTime() < now.getTime()
+      isPastDay(m.dueDate, now)
     ) {
       rowFor(m).openOverdue += 1;
       openOverdue += 1;

@@ -9,10 +9,10 @@ const sansArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "404 LAGEND — نظام الإدارة الداخلي",
+  title: "404 LEGEND — نظام الإدارة الداخلي",
   description: "نظام إدارة داخلي لإدارة العملاء والمشاريع والمدفوعات والمصروفات.",
-  applicationName: "404 LAGEND",
-  appleWebApp: { capable: true, title: "404 LAGEND", statusBarStyle: "black-translucent" },
+  applicationName: "404 LEGEND",
+  appleWebApp: { capable: true, title: "404 LEGEND", statusBarStyle: "black-translucent" },
 };
 
 export const viewport: Viewport = {

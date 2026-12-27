@@ -34,7 +34,7 @@ export default async function EmployeePendingPage() {
             <Logo size={52} />
           </div>
           <h1 dir="ltr" className="text-xl font-semibold tracking-tight">
-            404 LAGEND
+            404 LEGEND
           </h1>
         </div>
         <Card>

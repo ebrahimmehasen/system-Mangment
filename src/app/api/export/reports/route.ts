@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
 
   if (format === "csv") {
     const csv = buildCsv(tables[0], [
-      "404 LAGEND",
+      "404 LEGEND",
       tables[0].title,
       `الفترة: ${period}`,
     ]);

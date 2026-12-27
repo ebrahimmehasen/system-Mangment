@@ -636,22 +636,24 @@ enum TargetClientActivityKind {
 }
 
 model TargetClient {
-  id            String             @id @default(uuid()) @db.Uuid
-  companyName   String             @map("company_name")
-  contactPhones String[]           @map("contact_phones")
-  socialLinks   Json?              @map("social_links")
-  website       String?
-  companySize   String?            @map("company_size")
-  script        String?
-  notes         String?
-  status        TargetClientStatus @default(available)
-  hidden        Boolean            @default(false) @map("hidden_from_employees")
-  claimedById   String?            @map("claimed_by_id") @db.Uuid
-  claimedAt     DateTime?          @map("claimed_at")
-  closedAt      DateTime?          @map("closed_at")
-  createdBy     String?            @map("created_by") @db.Uuid
-  createdAt     DateTime           @default(now()) @map("created_at")
-  updatedAt     DateTime           @updatedAt @map("updated_at")
+  id              String             @id @default(uuid()) @db.Uuid
+  companyName     String             @map("company_name")
+  contactPhones   String[]           @map("contact_phones")
+  socialLinks     Json?              @map("social_links")
+  website         String?
+  companySize     String?            @map("company_size")
+  script          String?
+  notes           String?
+  status          TargetClientStatus @default(available)
+  hidden          Boolean            @default(false) @map("hidden_from_employees")
+  whatsappMessage String?            @map("whatsapp_message")
+  whatsappSentAt  DateTime?          @map("whatsapp_sent_at")
+  claimedById     String?            @map("claimed_by_id") @db.Uuid
+  claimedAt       DateTime?          @map("claimed_at")
+  closedAt        DateTime?          @map("closed_at")
+  createdBy       String?            @map("created_by") @db.Uuid
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
 
   claimedBy  Employee?              @relation("TargetClientClaimedBy", fields: [claimedById], references: [id], onDelete: SetNull)
   creator    User?                  @relation("TargetClientCreatedBy", fields: [createdBy], references: [id], onDelete: SetNull)

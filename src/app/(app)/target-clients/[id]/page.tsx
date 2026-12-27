@@ -4,11 +4,12 @@ import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { TARGET_CLIENT_STATUS_LABELS } from "@/lib/services/target-clients";
+import { TARGET_CLIENT_STATUS_LABELS, toWhatsappNumber } from "@/lib/services/target-clients";
 import { updateTargetClientAction } from "@/server/target-client-actions";
 import { TargetClientFormModal } from "../TargetClientFormModal";
 import { TargetClientAdminActions } from "./TargetClientAdminActions";
 import { TargetClientActivityForm } from "@/components/target-clients/ActivityForm";
+import { WhatsappMessageForm } from "@/components/target-clients/WhatsappMessageForm";
 import { DeleteActivityButton } from "./DeleteActivityButton";
 
 const STATUS_TONE: Record<string, "neutral" | "success" | "warning" | "danger" | "accent"> = {
@@ -117,6 +118,16 @@ export default async function TargetClientProfilePage({
             <p className="whitespace-pre-wrap text-sm">{targetClient.notes}</p>
           </div>
         )}
+      </Card>
+
+      <Card>
+        <h2 className="mb-4 text-base font-semibold">رسالة الواتساب</h2>
+        <WhatsappMessageForm
+          targetClientId={targetClient.id}
+          message={targetClient.whatsappMessage}
+          number={toWhatsappNumber(socialLinks?.whatsapp)}
+          sentAt={targetClient.whatsappSentAt && dateFmt.format(targetClient.whatsappSentAt)}
+        />
       </Card>
 
       {/* Admin actions */}

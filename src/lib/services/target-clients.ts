@@ -15,6 +15,17 @@ export const TARGET_CLIENT_STATUS_LABELS: Record<string, string> = {
   inactive: "معطّل",
 };
 
+export const WHATSAPP_MESSAGE_MAX = 2000;
+
+/** Digits for a wa.me link, or null when it is not a mobile number (landlines have no WhatsApp). */
+export function toWhatsappNumber(raw: string | null | undefined): string | null {
+  const digits = (raw ?? "").replace(/\D/g, "").replace(/^00/, "");
+  if (/^01[0125]\d{8}$/.test(digits)) return `2${digits}`;
+  if (/^201[0125]\d{8}$/.test(digits)) return digits;
+  // Any other country must be written with its code; Egyptian landlines start with 0 or 20.
+  return /^(?!0|20)\d{10,15}$/.test(digits) ? digits : null;
+}
+
 export interface TargetClientFormValues {
   companyName: string;
   phones: string; // comma/newline-separated in the form, stored as string[]

@@ -14,6 +14,7 @@ import {
   validateCvFile,
 } from "@/lib/storage";
 import {
+  WHATSAPP_MESSAGE_MAX,
   parseTargetClientForm,
   toTargetClientData,
   type TargetClientFormValues,
@@ -208,6 +209,49 @@ export async function setTargetClientInactiveAction(
 
   revalidatePath(`/target-clients/${targetClientId}`);
   revalidatePath("/target-clients");
+  return {};
+}
+
+/**
+ * Admin-only. Saves the WhatsApp message. `sent` marks it as sent (the admin opened it in
+ * WhatsApp), and false undoes that; leave it out to only save the text.
+ */
+export async function saveWhatsappMessageAction(
+  targetClientId: string,
+  message: string,
+  sent?: boolean,
+): Promise<{ error?: string }> {
+  const user = await requireAdmin();
+
+  const text = message.trim();
+  if (text.length > WHATSAPP_MESSAGE_MAX) return { error: "الرسالة طويلة جدًا." };
+
+  const existing = await prisma.targetClient.findUnique({ where: { id: targetClientId } });
+  if (!existing) return { error: "العميل المستهدف غير موجود." };
+
+  await prisma.$transaction(async (tx) => {
+    await tx.targetClient.update({
+      where: { id: targetClientId },
+      data: {
+        whatsappMessage: text || null,
+        ...(sent === undefined ? {} : { whatsappSentAt: sent ? new Date() : null }),
+      },
+    });
+    await writeAuditLog(
+      {
+        userId: user.id,
+        action: "updated",
+        entity: "target_client",
+        entityId: targetClientId,
+        oldValue: { whatsappMessage: existing.whatsappMessage, whatsappSentAt: existing.whatsappSentAt },
+        newValue: { whatsappMessage: text || null, ...(sent === undefined ? {} : { whatsappSent: sent }) },
+      },
+      tx,
+    );
+  });
+
+  revalidatePath("/target-clients/messages");
+  revalidatePath(`/target-clients/${targetClientId}`);
   return {};
 }
 

@@ -65,11 +65,19 @@ export default async function TargetClientsPage({
           <h1 className="text-xl font-semibold">العملاء المستهدفون</h1>
           <p className="mt-1 text-sm text-foreground-muted">{total} عميل مستهدف</p>
         </div>
-        <TargetClientFormModal
-          mode="create"
-          action={createTargetClientAction}
-          triggerLabel="+ عميل مستهدف جديد"
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/target-clients/messages"
+            className="inline-flex items-center rounded-md border border-border bg-surface-2 px-4 py-2 text-sm font-medium hover:text-accent"
+          >
+            رسايل الواتساب
+          </Link>
+          <TargetClientFormModal
+            mode="create"
+            action={createTargetClientAction}
+            triggerLabel="+ عميل مستهدف جديد"
+          />
+        </div>
       </div>
 
       <TargetClientsToolbar />

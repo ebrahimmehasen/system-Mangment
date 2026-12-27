@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { Logo } from "@/components/Logo";
+import { AppDownloadLink } from "@/components/layout/AppDownloadLink";
 import { signInAction, type ActionState } from "@/server/auth-actions";
 
 export default function LoginPage() {
@@ -14,7 +15,7 @@ export default function LoginPage() {
   );
 
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4">
+    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-6">
       {/* brand glow */}
       <div
         aria-hidden
@@ -79,6 +80,7 @@ export default function LoginPage() {
         <p className="mt-6 text-center text-xs text-foreground-muted">
           نظام إدارة داخلي — الدخول للمصرّح لهم فقط
         </p>
+        <AppDownloadLink />
       </div>
     </main>
   );

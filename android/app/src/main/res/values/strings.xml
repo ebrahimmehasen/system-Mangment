@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name" translatable="false">404 LEGEND</string>
+    <string name="offline_title">النت فاصل</string>
+    <string name="offline_text">اتأكد إن النت متصل، وهنكمّل لوحدنا أول ما يرجع.</string>
+    <string name="unreachable_title">مش قادرين نوصل للسيستم</string>
+    <string name="unreachable_text">النت متصل بس السيستم مش بيرد. جرّب تاني كمان شوية.</string>
+    <string name="retry">حاول تاني</string>
+    <string name="retrying">بنحاول…</string>
+    <string name="downloading">الملف بيتحمّل، هتلاقيه في التنزيلات</string>
+    <string name="download_again">اضغط على التحميل تاني بعد السماح</string>
+    <string name="no_app">مفيش تطبيق على الجهاز يفتح ده</string>
+</resources>

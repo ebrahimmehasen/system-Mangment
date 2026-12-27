@@ -78,7 +78,7 @@ export default async function EmployeeLeadDetailPage({
         </dl>
         {lead.script && (
           <div className="mt-4 border-t border-border pt-4">
-            <p className="mb-1 text-xs text-foreground-muted">سكربت التعامل مع العميل</p>
+            <p className="mb-1 text-xs text-foreground-muted">نقاط التعامل مع العميل</p>
             <p className="whitespace-pre-wrap text-sm">{lead.script}</p>
           </div>
         )}
@@ -107,9 +107,12 @@ export default async function EmployeeLeadDetailPage({
 
       {isMine && (
         <Card>
-          <h2 className="mb-4 text-base font-semibold">
-            التايم لاين ({lead.activities.length})
+          <h2 className="text-base font-semibold">
+            سجل التعامل مع العميل ({lead.activities.length})
           </h2>
+          <p className="mb-4 mt-1 text-sm text-foreground-muted">
+            سجّل كل حاجة حصلت مع العميل: مكالمة، رد على الواتساب، زيارة، أو ميعاد. ولو فيه عرض سعر أو محضر اجتماع ارفعه معاه.
+          </p>
           <TargetClientActivityForm targetClientId={lead.id} />
 
           <div className="mt-6 flex flex-col gap-3 border-t border-border pt-4">

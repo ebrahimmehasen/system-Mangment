@@ -40,7 +40,7 @@ export async function unlinkTelegramAction(): Promise<{ error?: string }> {
     where: { userId: user.id },
     data: { chatId: null, linkedAt: null, codeHash: null, codeExpiresAt: null },
   });
-  revalidatePath("/telegram");
+  revalidatePath("/settings");
   revalidatePath("/employee/telegram");
   return {};
 }

@@ -149,7 +149,7 @@ export function TargetClientFormModal({
           <TextAreaField
             id="script"
             name="script"
-            label="سكربت التعامل مع العميل"
+            label="نقاط التعامل مع العميل"
             defaultValue={v("script")}
           />
           <TextAreaField

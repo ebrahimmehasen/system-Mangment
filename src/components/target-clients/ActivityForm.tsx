@@ -27,7 +27,7 @@ export function TargetClientActivityForm({ targetClientId }: { targetClientId: s
           <option value="note">ملاحظة</option>
           <option value="report">تقرير</option>
         </SelectField>
-        <TextAreaField id="tca-body" name="body" label="النص" />
+        <TextAreaField id="tca-body" name="body" label="حصل إيه؟" />
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="tca-file" className="text-sm text-foreground-muted">
@@ -48,7 +48,7 @@ export function TargetClientActivityForm({ targetClientId }: { targetClientId: s
 
       <div>
         <Button type="submit" variant="secondary" disabled={pending}>
-          {pending ? "جارٍ الإضافة…" : "إضافة للتايم لاين"}
+          {pending ? "جارٍ الإضافة…" : "إضافة للسجل"}
         </Button>
       </div>
     </form>

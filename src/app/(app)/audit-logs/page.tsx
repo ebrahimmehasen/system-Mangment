@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
@@ -70,7 +71,13 @@ export default async function AuditLogsPage({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold">سجل التدقيق</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href="/settings" className="tap-expand text-sm text-accent hover:underline">
+            الإعدادات
+          </Link>
+          <span className="text-foreground-muted">/</span>
+          <h1 className="text-xl font-semibold">سجل التدقيق</h1>
+        </div>
         <p className="mt-1 text-sm text-foreground-muted">
           {total} عملية مسجّلة — لا يمكن حذف أي سجل.
         </p>

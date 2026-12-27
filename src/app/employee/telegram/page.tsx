@@ -1,6 +1,7 @@
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { formatDateTime } from "@/lib/datetime";
+import { AppDownloadCard } from "@/components/layout/AppDownloadCard";
 import { TelegramLinkCard } from "@/components/telegram/TelegramLinkCard";
 
 export default async function EmployeeTelegramPage() {
@@ -12,8 +13,9 @@ export default async function EmployeeTelegramPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold">ربط تيليجرام</h1>
+      <h1 className="text-xl font-semibold">الإعدادات</h1>
       <TelegramLinkCard linkedAt={link?.chatId && link.linkedAt ? formatDateTime(link.linkedAt) : null} />
+      <AppDownloadCard />
     </div>
   );
 }

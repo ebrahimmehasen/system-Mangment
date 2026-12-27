@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
@@ -19,7 +20,13 @@ export default async function TeamPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-xl font-semibold">المشرفون</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href="/settings" className="tap-expand text-sm text-accent hover:underline">
+            الإعدادات
+          </Link>
+          <span className="text-foreground-muted">/</span>
+          <h1 className="text-xl font-semibold">المشرفون</h1>
+        </div>
         <p className="mt-1 text-sm text-foreground-muted">
           كل المشرفين لهم نفس الصلاحيات الكاملة.
         </p>

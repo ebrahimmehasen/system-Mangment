@@ -87,7 +87,7 @@ const HELP = [
 ].join("\n");
 
 const NOT_LINKED =
-  "الحساب ده مش مربوط. ادخل على النظام ← صفحة «ربط تيليجرام» واضغط على رابط الربط.";
+  "الحساب ده مش مربوط. ادخل على النظام ← صفحة «الإعدادات» واضغط على رابط الربط.";
 
 /** Handles one private-chat message and returns the HTML reply. */
 export async function handleBotMessage(chatId: string, text: string): Promise<string> {

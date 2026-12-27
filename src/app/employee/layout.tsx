@@ -3,7 +3,6 @@ import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { getEmployeeAnnouncementAlerts } from "@/lib/get-alerts";
 import { EmployeePortalHeader } from "@/components/layout/EmployeePortalHeader";
-import { AppDownloadLink } from "@/components/layout/AppDownloadLink";
 import { BottomNav } from "@/components/layout/BottomNav";
 
 export default async function EmployeePortalLayout({
@@ -26,10 +25,7 @@ export default async function EmployeePortalLayout({
   return (
     <div className="flex min-h-dvh w-full flex-col">
       <EmployeePortalHeader employeeName={employee.name} alerts={alerts} />
-      <main className="app-main flex-1 overflow-x-hidden p-4 md:p-6">
-        {children}
-        <AppDownloadLink />
-      </main>
+      <main className="app-main flex-1 overflow-x-hidden p-4 md:p-6">{children}</main>
       <BottomNav portal="employee" userName={employee.name} />
     </div>
   );

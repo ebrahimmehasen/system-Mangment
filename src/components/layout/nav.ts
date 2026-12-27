@@ -19,9 +19,7 @@ export const NAV: NavItem[] = [
   { href: "/expenses", label: "المصروفات" },
   { href: "/company-account", label: "حساب الشركة" },
   { href: "/reports", label: "التقارير" },
-  { href: "/audit-logs", label: "سجل التدقيق" },
-  { href: "/telegram", label: "ربط تيليجرام" },
-  { href: "/team", label: "المشرفون" },
+  { href: "/settings", label: "الإعدادات" },
 ];
 
 export const EMPLOYEE_NAV: NavItem[] = [
@@ -33,7 +31,7 @@ export const EMPLOYEE_NAV: NavItem[] = [
   { href: "/employee/calendar", label: "التقويم" },
   { href: "/employee/reminders", label: "تذكيراتي" },
   { href: "/employee/announcements", label: "الإعلانات" },
-  { href: "/employee/telegram", label: "تيليجرام" },
+  { href: "/employee/telegram", label: "الإعدادات" },
 ];
 
 export type TabIcon = "home" | "tasks" | "projects" | "money" | "target" | "more";
@@ -55,5 +53,7 @@ export const EMPLOYEE_TABS: (NavItem & { icon: TabIcon })[] = [
 export function isActive(pathname: string, href: string): boolean {
   // "/employee" is the portal's home and the prefix of all its other pages.
   if (href === "/employee") return pathname === href;
+  // These pages are opened from the settings page.
+  if (href === "/settings" && /^\/(team|audit-logs)(\/|$)/.test(pathname)) return true;
   return pathname === href || pathname.startsWith(href + "/");
 }

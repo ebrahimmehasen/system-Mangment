@@ -68,7 +68,7 @@ export default async function EmployeeProfilePage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/employees" className="text-sm text-accent hover:underline">
+            <Link href="/employees" className="tap-expand text-sm text-accent hover:underline">
               الموظفون
             </Link>
             <span className="text-foreground-muted">/</span>
@@ -163,7 +163,7 @@ export default async function EmployeeProfilePage({
           </h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">المشروع</th>
@@ -186,7 +186,7 @@ export default async function EmployeeProfilePage({
               )}
               {employee.assignments.map((a) => (
                 <tr key={a.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     <Link
                       href={`/projects/${a.project.id}`}
                       className="text-accent hover:underline"
@@ -194,18 +194,18 @@ export default async function EmployeeProfilePage({
                       {a.project.name}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="العميل" className="px-4 py-3 text-foreground-muted">
                     {a.project.client.name}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="الدور" className="px-4 py-3">
                     <Badge tone={a.role === "supervisor" ? "accent" : "neutral"}>
                       {a.role === "supervisor" ? "مشرف" : "موظف"}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="الحالة" className="px-4 py-3 text-foreground-muted">
                     {a.project.status}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="تاريخ التعيين" className="px-4 py-3 text-foreground-muted">
                     {dateFmt.format(a.assignedAt)}
                   </td>
                 </tr>
@@ -246,7 +246,7 @@ export default async function EmployeeProfilePage({
         {payroll.byProject.length > 0 && (
           <div className="overflow-x-auto px-4 pb-4">
             <p className="mb-2 text-xs text-foreground-muted">حسب المشروع:</p>
-            <table className="w-full text-sm">
+            <table className="stack-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-right text-foreground-muted">
                   <th className="px-3 py-2 font-medium">المشروع</th>
@@ -258,10 +258,10 @@ export default async function EmployeeProfilePage({
               <tbody>
                 {payroll.byProject.map((r) => (
                   <tr key={r.projectId} className="border-b border-border last:border-0">
-                    <td className="px-3 py-2">{r.projectName}</td>
-                    <td className="px-3 py-2 text-foreground-muted">{formatEgp(r.disbursed)}</td>
-                    <td className="px-3 py-2 text-foreground-muted">{formatEgp(r.deducted)}</td>
-                    <td className="px-3 py-2">{formatEgp(r.net)}</td>
+                    <td data-title className="px-3 py-2">{r.projectName}</td>
+                    <td data-label="مصروف" className="px-3 py-2 text-foreground-muted">{formatEgp(r.disbursed)}</td>
+                    <td data-label="مخصوم" className="px-3 py-2 text-foreground-muted">{formatEgp(r.deducted)}</td>
+                    <td data-label="الصافي" className="px-3 py-2">{formatEgp(r.net)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -270,7 +270,7 @@ export default async function EmployeeProfilePage({
         )}
 
         <div className="overflow-x-auto border-t border-border">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">التاريخ</th>
@@ -291,22 +291,22 @@ export default async function EmployeeProfilePage({
               )}
               {employee.payments.map((p) => (
                 <tr key={p.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="التاريخ" className="px-4 py-3 text-foreground-muted">
                     {dateFmt.format(p.date)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="النوع" className="px-4 py-3">
                     <Badge tone={p.payType === "deduction" ? "danger" : "success"}>
                       {PAY_TYPE_LABELS[p.payType as PayType]}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="المشروع" className="px-4 py-3 text-foreground-muted">
                     {p.project.name}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     {formatOriginalWithEgp(p.amountOriginal, p.currency, p.amountEgp)}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">{p.notes || "—"}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="ملاحظات" className="px-4 py-3 text-foreground-muted">{p.notes || "—"}</td>
+                  <td data-actions className="px-4 py-3">
                     <DeletePaymentButton
                       paymentId={p.id}
                       label={`${PAY_TYPE_LABELS[p.payType as PayType]} ${formatEgp(p.amountEgp)}`}

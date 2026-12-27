@@ -94,7 +94,7 @@ export default async function ProjectsPage({
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">اسم المشروع</th>
@@ -124,28 +124,28 @@ export default async function ProjectsPage({
                     key={p.id}
                     className="border-b border-border last:border-0 hover:bg-surface-2/50"
                   >
-                    <td className="px-4 py-3">
+                    <td data-title className="px-4 py-3">
                       <Link href={`/projects/${p.id}`} className="text-accent hover:underline">
                         {p.name}
                       </Link>
                     </td>
-                    <td className="px-4 py-3 text-foreground-muted">
+                    <td data-label="العميل" className="px-4 py-3 text-foreground-muted">
                       <Link href={`/clients/${p.client.id}`} className="hover:underline">
                         {p.client.name}
                       </Link>
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-label="الحالة" className="px-4 py-3">
                       <Badge>{p.status}</Badge>
                     </td>
-                    <td className="px-4 py-3 text-foreground-muted">
+                    <td data-label="البداية" className="px-4 py-3 text-foreground-muted">
                       {p.startDate ? dateFmt.format(p.startDate) : "—"}
                     </td>
-                    <td className="px-4 py-3 text-foreground-muted">
+                    <td data-label="التسليم المتوقع" className="px-4 py-3 text-foreground-muted">
                       {p.expectedDeliveryDate ? dateFmt.format(p.expectedDeliveryDate) : "—"}
                     </td>
-                    <td className="px-4 py-3">{formatEgp(f.finalContractValue)}</td>
-                    <td className="px-4 py-3">{formatEgp(f.remaining)}</td>
-                    <td className="px-4 py-3">{formatEgp(f.profit)}</td>
+                    <td data-label="القيمة النهائية" className="px-4 py-3">{formatEgp(f.finalContractValue)}</td>
+                    <td data-label="المتبقي" className="px-4 py-3">{formatEgp(f.remaining)}</td>
+                    <td data-label="الربح" className="px-4 py-3">{formatEgp(f.profit)}</td>
                   </tr>
                 );
               })}

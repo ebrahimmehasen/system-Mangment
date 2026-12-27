@@ -35,7 +35,7 @@ export function DoneCheckbox({
       onClick={toggle}
       disabled={pending}
       aria-label={checked ? "إلغاء الإنجاز" : "تعليم كمنتهي"}
-      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
+      className={`tap-expand flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
         checked
           ? "border-success bg-success text-white"
           : "border-border bg-surface-2 hover:border-accent"

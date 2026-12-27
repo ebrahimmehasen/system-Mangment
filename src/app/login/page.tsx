@@ -14,7 +14,7 @@ export default function LoginPage() {
   );
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4">
+    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4">
       {/* brand glow */}
       <div
         aria-hidden

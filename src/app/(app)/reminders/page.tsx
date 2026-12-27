@@ -101,7 +101,7 @@ export default async function RemindersPage({
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium"></th>
@@ -127,19 +127,19 @@ export default async function RemindersPage({
               )}
               {reminders.map((r) => (
                 <tr key={r.id} className="border-b border-border align-top last:border-0">
-                  <td className="px-4 py-3">
+                  <td data-label="تم" className="px-4 py-3">
                     <DoneCheckbox reminderId={r.id} done={!!r.doneAt} />
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+                  <td data-label="الموعد" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                     {formatDateTime(r.remindAt)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     <span className={r.doneAt ? "text-foreground-muted line-through" : ""}>
                       {r.title}
                     </span>
                     {r.note && <div className="text-xs text-foreground-muted">{r.note}</div>}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="مرتبط بـ" className="px-4 py-3 text-foreground-muted">
                     {r.project ? (
                       <Link href={`/projects/${r.project.id}`} className="text-accent hover:underline">
                         {r.project.name}
@@ -154,13 +154,13 @@ export default async function RemindersPage({
                       "—"
                     )}
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+                  <td data-label="أنشأه" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                     {r.creator?.name || r.creator?.email || "—"}
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+                  <td data-label="مخصص لـ" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                     {r.assignedTo?.name || r.assignedTo?.email || "—"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-actions className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       {!r.doneAt && <SnoozeMenu reminderId={r.id} />}
                       <DeleteReminderButton reminderId={r.id} />

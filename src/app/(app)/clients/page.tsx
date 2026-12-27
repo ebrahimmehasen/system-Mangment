@@ -99,7 +99,7 @@ export default async function ClientsPage({
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">اسم العميل</th>
@@ -129,7 +129,7 @@ export default async function ClientsPage({
                   key={c.id}
                   className="border-b border-border last:border-0 hover:bg-surface-2/50"
                 >
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     <Link
                       href={`/clients/${c.id}`}
                       className="text-accent hover:underline"
@@ -137,24 +137,24 @@ export default async function ClientsPage({
                       {c.name}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="الشركة" className="px-4 py-3 text-foreground-muted">
                     {c.companyName || "—"}
                   </td>
-                  <td dir="ltr" className="px-4 py-3 text-right text-foreground-muted">
+                  <td data-label="الهاتف" dir="ltr" className="px-4 py-3 text-right text-foreground-muted">
                     {c.phone || "—"}
                   </td>
-                  <td dir="ltr" className="px-4 py-3 text-right text-foreground-muted">
+                  <td data-label="البريد الإلكتروني" dir="ltr" className="px-4 py-3 text-right text-foreground-muted">
                     {c.email || "—"}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="المشاريع" className="px-4 py-3 text-foreground-muted">
                     {c._count.projects}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="الحالة" className="px-4 py-3">
                     <Badge tone={c.status === "active" ? "success" : "neutral"}>
                       {c.status === "active" ? "نشط" : "غير نشط"}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="أُضيف في" className="px-4 py-3 text-foreground-muted">
                     {dateFmt.format(c.createdAt)}
                   </td>
                 </tr>

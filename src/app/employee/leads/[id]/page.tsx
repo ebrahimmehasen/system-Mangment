@@ -55,7 +55,7 @@ export default async function EmployeeLeadDetailPage({
     <div className="flex flex-col gap-6">
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <Link href="/employee/leads" className="text-sm text-accent hover:underline">
+          <Link href="/employee/leads" className="tap-expand text-sm text-accent hover:underline">
             العملاء المستهدفون
           </Link>
           <span className="text-foreground-muted">/</span>

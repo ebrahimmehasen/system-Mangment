@@ -22,7 +22,7 @@ export default async function EmployeePendingPage() {
   if (profile?.employeeProfile?.status === "active") redirect("/employee");
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4">
+    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-[38%] h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-3xl"

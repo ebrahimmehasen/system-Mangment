@@ -75,7 +75,7 @@ export default async function ReportsCenterPage() {
         <h1 className="text-xl font-semibold">مركز التقارير</h1>
         <p className="mt-1 text-sm text-foreground-muted">
           كل التقارير في مكان واحد ·{" "}
-          <Link href="/reports" className="text-accent hover:underline">
+          <Link href="/reports" className="tap-expand text-accent hover:underline">
             فتح صفحة التقارير الكاملة
           </Link>
         </p>
@@ -131,7 +131,7 @@ export default async function ReportsCenterPage() {
           </p>
         ) : (
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="stack-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-right text-foreground-muted">
                   <th className="px-3 py-2 font-medium">الاسم</th>
@@ -145,7 +145,7 @@ export default async function ReportsCenterPage() {
                   const qs = presetFiltersToQuery(p.filters);
                   return (
                     <tr key={p.id} className="border-b border-border last:border-0">
-                      <td className="px-3 py-2">
+                      <td data-title className="px-3 py-2">
                         <Link
                           href={qs ? `/reports?${qs}` : "/reports"}
                           className="text-accent hover:underline"
@@ -153,13 +153,13 @@ export default async function ReportsCenterPage() {
                           {p.name}
                         </Link>
                       </td>
-                      <td className="px-3 py-2 text-foreground-muted">
+                      <td data-label="الفلتر" className="px-3 py-2 text-foreground-muted">
                         {describeFilters(p.filters)}
                       </td>
-                      <td className="px-3 py-2 text-foreground-muted whitespace-nowrap">
+                      <td data-label="آخر استخدام" className="px-3 py-2 text-foreground-muted whitespace-nowrap">
                         {p.lastUsedAt ? formatDate(p.lastUsedAt) : "—"}
                       </td>
-                      <td className="px-3 py-2 text-left">
+                      <td data-actions className="px-3 py-2 text-left">
                         <form action={deletePresetFormAction}>
                           <input type="hidden" name="id" value={p.id} />
                           <button

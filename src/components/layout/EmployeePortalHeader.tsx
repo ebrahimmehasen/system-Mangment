@@ -7,18 +7,7 @@ import { Logo } from "@/components/Logo";
 import { cn } from "@/lib/cn";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import type { Alert } from "@/lib/services/alerts";
-
-const LINKS = [
-  { href: "/employee", label: "الرئيسية" },
-  { href: "/employee/leads", label: "العملاء المستهدفون" },
-  { href: "/employee/projects", label: "مشاريعي" },
-  { href: "/employee/tasks", label: "مهامي" },
-  { href: "/employee/clients", label: "إضافة عميل" },
-  { href: "/employee/calendar", label: "التقويم" },
-  { href: "/employee/reminders", label: "تذكيراتي" },
-  { href: "/employee/announcements", label: "الإعلانات" },
-  { href: "/employee/telegram", label: "تيليجرام" },
-];
+import { EMPLOYEE_NAV, isActive } from "./nav";
 
 export function EmployeePortalHeader({
   employeeName,
@@ -30,17 +19,17 @@ export function EmployeePortalHeader({
   const pathname = usePathname();
 
   return (
-    <header className="border-b border-border bg-surface">
+    <header className="app-header border-b border-border bg-surface">
       <div className="flex h-14 items-center gap-4 px-3 sm:px-4">
-        <Link href="/employee" className="flex items-center gap-2">
+        <Link href="/employee" className="tap-expand flex items-center gap-2">
           <Logo size={28} />
           <span dir="ltr" className="hidden text-sm font-semibold tracking-tight sm:block">
             404 LEGEND
           </span>
         </Link>
-        <nav className="flex flex-1 items-center gap-1 overflow-x-auto">
-          {LINKS.map((l) => {
-            const active = pathname === l.href || pathname.startsWith(l.href + "/");
+        <nav className="flex flex-1 items-center gap-1 overflow-x-auto max-md:invisible">
+          {EMPLOYEE_NAV.map((l) => {
+            const active = isActive(pathname, l.href);
             return (
               <Link
                 key={l.href}
@@ -59,7 +48,7 @@ export function EmployeePortalHeader({
         </nav>
         <NotificationBell alerts={alerts} />
         <div className="hidden text-sm text-foreground-muted sm:block">{employeeName}</div>
-        <form action={signOutAction}>
+        <form action={signOutAction} className="max-md:hidden">
           <button
             type="submit"
             className="rounded-md px-3 py-1.5 text-sm text-foreground-muted transition-colors hover:bg-surface-2 hover:text-foreground"

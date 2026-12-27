@@ -62,7 +62,7 @@ export default async function EmployeeLeadsPage({
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">اسم الشركة</th>
@@ -80,13 +80,13 @@ export default async function EmployeeLeadsPage({
               )}
               {leads.map((l) => (
                 <tr key={l.id} className="border-b border-border last:border-0 hover:bg-surface-2/50">
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     <Link href={`/employee/leads/${l.id}`} className="text-accent hover:underline">
                       {l.companyName}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">{l.companySize || "—"}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="حجم الشركة" className="px-4 py-3 text-foreground-muted">{l.companySize || "—"}</td>
+                  <td data-label="الحالة" className="px-4 py-3">
                     <Badge tone={STATUS_TONE[l.status]}>{TARGET_CLIENT_STATUS_LABELS[l.status]}</Badge>
                   </td>
                 </tr>

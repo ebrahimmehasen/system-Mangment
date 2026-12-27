@@ -38,7 +38,7 @@ export function RatingControl({
     <div className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-3">
         <div
-          className="flex gap-1"
+          className="flex flex-wrap gap-1"
           onMouseLeave={() => setHover(null)}
           role="radiogroup"
           aria-label="تقييم الموظف من 1 إلى 10"
@@ -54,7 +54,7 @@ export function RatingControl({
               onMouseEnter={() => setHover(n)}
               onClick={() => set(n)}
               className={cn(
-                "h-8 w-8 rounded-md border text-sm font-medium transition-colors disabled:opacity-50",
+                "h-8 w-8 rounded-md max-md:w-11 border text-sm font-medium transition-colors disabled:opacity-50",
                 n <= shown
                   ? "border-accent bg-accent text-accent-foreground"
                   : "border-border bg-surface-2 text-foreground-muted hover:border-accent",

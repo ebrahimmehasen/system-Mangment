@@ -96,7 +96,7 @@ export default async function ExpensesPage({
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">التاريخ</th>
@@ -118,13 +118,13 @@ export default async function ExpensesPage({
               )}
               {expenses.map((e) => (
                 <tr key={e.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 text-foreground-muted">{dateFmt.format(e.date)}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="التاريخ" className="px-4 py-3 text-foreground-muted">{dateFmt.format(e.date)}</td>
+                  <td data-label="النوع" className="px-4 py-3">
                     <Badge tone={e.type === "project" ? "accent" : "neutral"}>
                       {e.type === "project" ? "مشروع" : "شركة"}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="المشروع" className="px-4 py-3">
                     {e.project ? (
                       <Link href={`/projects/${e.project.id}`} className="text-accent hover:underline">
                         {e.project.name}
@@ -133,12 +133,12 @@ export default async function ExpensesPage({
                       "—"
                     )}
                   </td>
-                  <td className="px-4 py-3">{e.category.name}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="التصنيف" className="px-4 py-3">{e.category.name}</td>
+                  <td data-title className="px-4 py-3">
                     {formatOriginalWithEgp(e.amountOriginal, e.currency, e.amountEgp)}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">{e.description || "—"}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="الوصف" className="px-4 py-3 text-foreground-muted">{e.description || "—"}</td>
+                  <td data-actions className="px-4 py-3">
                     <DeleteExpenseButton expenseId={e.id} />
                   </td>
                 </tr>

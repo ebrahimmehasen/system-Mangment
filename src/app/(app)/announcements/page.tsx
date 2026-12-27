@@ -27,7 +27,7 @@ export default async function AnnouncementsPage() {
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">العنوان</th>
@@ -47,20 +47,20 @@ export default async function AnnouncementsPage() {
               )}
               {announcements.map((a) => (
                 <tr key={a.id} className="border-b border-border align-top last:border-0">
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     {a.title}
                     {a.body && <div className="mt-1 text-xs text-foreground-muted">{a.body}</div>}
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+                  <td data-label="الموعد" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                     {a.meetingAt ? formatDateTime(a.meetingAt) : "—"}
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+                  <td data-label="أنشأه" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                     {a.creator?.name || a.creator?.email || "—"}
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+                  <td data-label="تاريخ النشر" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                     {formatDateTime(a.createdAt)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-actions className="px-4 py-3">
                     <DeleteAnnouncementButton announcementId={a.id} />
                   </td>
                 </tr>

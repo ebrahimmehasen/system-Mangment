@@ -19,9 +19,9 @@ export function StatCard({
   }[tone];
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-4">
+    <div className="rounded-lg border border-border bg-surface p-3 sm:p-4">
       <div className="text-xs text-foreground-muted">{label}</div>
-      <div className={cn("mt-1 text-lg font-semibold", valueTone)}>{value}</div>
+      <div className={cn("mt-1 text-base font-semibold sm:text-lg", valueTone)}>{value}</div>
       {hint && <div className="mt-1 text-xs text-foreground-muted">{hint}</div>}
     </div>
   );

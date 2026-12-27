@@ -43,7 +43,7 @@ export default async function EmployeeRemindersPage() {
           <h2 className="text-base font-semibold">اجتماعاتي ({meetings.length})</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">الموعد</th>
@@ -61,11 +61,11 @@ export default async function EmployeeRemindersPage() {
               )}
               {meetings.map((m) => (
                 <tr key={m.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+                  <td data-label="الموعد" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                     {formatDateTime(m.meetingAt)}
                   </td>
-                  <td className="px-4 py-3">{m.title}</td>
-                  <td className="px-4 py-3 text-foreground-muted">{m.location || "—"}</td>
+                  <td data-title className="px-4 py-3">{m.title}</td>
+                  <td data-label="المكان" className="px-4 py-3 text-foreground-muted">{m.location || "—"}</td>
                 </tr>
               ))}
             </tbody>
@@ -78,7 +78,7 @@ export default async function EmployeeRemindersPage() {
           <h2 className="text-base font-semibold">تذكيراتي ({reminders.length})</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium"></th>
@@ -97,19 +97,19 @@ export default async function EmployeeRemindersPage() {
               )}
               {reminders.map((r) => (
                 <tr key={r.id} className="border-b border-border align-top last:border-0">
-                  <td className="px-4 py-3">
+                  <td data-label="تم" className="px-4 py-3">
                     <DoneCheckbox reminderId={r.id} done={!!r.doneAt} />
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+                  <td data-label="الموعد" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                     {formatDateTime(r.remindAt)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     <span className={r.doneAt ? "text-foreground-muted line-through" : ""}>
                       {r.title}
                     </span>
                     {r.note && <div className="text-xs text-foreground-muted">{r.note}</div>}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-actions className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       {!r.doneAt && <SnoozeMenu reminderId={r.id} />}
                       <DeleteReminderButton reminderId={r.id} />

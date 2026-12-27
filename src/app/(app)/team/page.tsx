@@ -27,7 +27,7 @@ export default async function TeamPage() {
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">الاسم</th>
@@ -40,7 +40,7 @@ export default async function TeamPage() {
             <tbody>
               {users.map((u) => (
                 <tr key={u.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     {u.name || "—"}
                     {u.id === me.id && (
                       <span className="mr-2 text-xs text-foreground-muted">
@@ -53,12 +53,12 @@ export default async function TeamPage() {
                       </Badge>
                     )}
                   </td>
-                  <td dir="ltr" className="px-4 py-3 text-right">
+                  <td data-label="البريد الإلكتروني" dir="ltr" className="px-4 py-3 text-right">
                     {u.email}
                   </td>
-                  <td className="px-4 py-3">{u.role}</td>
-                  <td className="px-4 py-3">{dateFmt.format(u.createdAt)}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="الدور" className="px-4 py-3">{u.role}</td>
+                  <td data-label="أُضيف في" className="px-4 py-3">{dateFmt.format(u.createdAt)}</td>
+                  <td data-actions className="px-4 py-3">
                     {me.isSuperAdmin && u.id !== me.id ? (
                       <div className="flex flex-wrap items-center gap-2">
                         <ResetPasswordModal userId={u.id} label={u.name || u.email} />

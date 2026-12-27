@@ -66,7 +66,7 @@ export default async function PaymentsPage({
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">التاريخ</th>
@@ -88,23 +88,23 @@ export default async function PaymentsPage({
               )}
               {payments.map((p) => (
                 <tr key={p.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 text-foreground-muted">{dateFmt.format(p.date)}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="التاريخ" className="px-4 py-3 text-foreground-muted">{dateFmt.format(p.date)}</td>
+                  <td data-title className="px-4 py-3">
                     <Link href={`/clients/${p.client.id}`} className="text-accent hover:underline">
                       {p.client.name}
                     </Link>
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="المشروع" className="px-4 py-3">
                     <Link href={`/projects/${p.project.id}`} className="text-accent hover:underline">
                       {p.project.name}
                     </Link>
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="المبلغ" className="px-4 py-3">
                     {formatOriginalWithEgp(p.amountOriginal, p.currency, p.amountEgp)}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">{p.method || "—"}</td>
-                  <td className="px-4 py-3 text-foreground-muted">{p.referenceNumber || "—"}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="الطريقة" className="px-4 py-3 text-foreground-muted">{p.method || "—"}</td>
+                  <td data-label="رقم مرجعي" className="px-4 py-3 text-foreground-muted">{p.referenceNumber || "—"}</td>
+                  <td data-actions className="px-4 py-3">
                     <PaymentReversalCell payment={p} reversed={reversed.get(p.id)} />
                   </td>
                 </tr>

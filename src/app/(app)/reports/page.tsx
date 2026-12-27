@@ -73,7 +73,7 @@ export default async function ReportsPage({
           <h1 className="text-xl font-semibold">التقارير</h1>
           <p className="mt-1 text-sm text-foreground-muted">
             الفترة: {d.range.label} ·{" "}
-            <Link href="/reports/center" className="text-accent hover:underline">
+            <Link href="/reports/center" className="tap-expand text-accent hover:underline">
               مركز التقارير
             </Link>
           </p>
@@ -179,7 +179,7 @@ export default async function ReportsPage({
       >
         {d.clientDetail ? (
           <div className="flex flex-col gap-4">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {[
                 { label: "عدد المشاريع", value: String(d.clientDetail.projectCount) },
                 { label: "إجمالي القيمة النهائية", value: formatEgp(d.clientDetail.totalFinalValue) },
@@ -217,14 +217,14 @@ export default async function ReportsPage({
               empty="لا توجد مشاريع لهذا العميل."
             />
             <p className="no-print text-xs text-foreground-muted">
-              <Link href="/reports" className="text-accent hover:underline">
+              <Link href="/reports" className="tap-expand text-accent hover:underline">
                 عرض كل العملاء
               </Link>
             </p>
           </div>
         ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table data-sortable className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-3 py-2 font-medium">{sortLink("csort", "cdir", "name", "العميل")}</th>
@@ -242,15 +242,15 @@ export default async function ReportsPage({
               )}
               {d.clientRows.map((r) => (
                 <tr key={r.id} className="border-b border-border last:border-0">
-                  <td className="px-3 py-2">
+                  <td data-title className="px-3 py-2">
                     <Link href={`/clients/${r.id}`} className="text-accent hover:underline">{r.name}</Link>
                   </td>
-                  <td className="px-3 py-2 text-foreground-muted">{r.projectCount}</td>
-                  <td className="px-3 py-2">{formatEgp(r.finalValue)}</td>
-                  <td className="px-3 py-2">{formatEgp(r.paid)}</td>
-                  <td className="px-3 py-2">{formatEgp(r.remaining)}</td>
-                  <td className="px-3 py-2">{formatEgp(r.expenses)}</td>
-                  <td className="px-3 py-2">{formatEgp(r.profit)}</td>
+                  <td data-label="مشاريع" className="px-3 py-2 text-foreground-muted">{r.projectCount}</td>
+                  <td data-label="القيمة النهائية" className="px-3 py-2">{formatEgp(r.finalValue)}</td>
+                  <td data-label="المدفوع" className="px-3 py-2">{formatEgp(r.paid)}</td>
+                  <td data-label="المتبقي" className="px-3 py-2">{formatEgp(r.remaining)}</td>
+                  <td data-label="المصروفات" className="px-3 py-2">{formatEgp(r.expenses)}</td>
+                  <td data-label="الربح" className="px-3 py-2">{formatEgp(r.profit)}</td>
                 </tr>
               ))}
             </tbody>
@@ -275,7 +275,7 @@ export default async function ReportsPage({
           />
         </form>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table data-sortable className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-3 py-2 font-medium">{sortLink("psort", "pdir", "name", "المشروع")}</th>
@@ -294,16 +294,16 @@ export default async function ReportsPage({
               )}
               {d.profitability.map((r) => (
                 <tr key={r.id} className="border-b border-border last:border-0">
-                  <td className="px-3 py-2">
+                  <td data-title className="px-3 py-2">
                     <Link href={`/projects/${r.id}`} className="text-accent hover:underline">{r.name}</Link>
                   </td>
-                  <td className="px-3 py-2 text-foreground-muted">{r.clientName}</td>
-                  <td className="px-3 py-2">{formatEgp(r.contractValue)}</td>
-                  <td className="px-3 py-2">{formatEgp(r.finalContractValue)}</td>
-                  <td className="px-3 py-2">{formatEgp(r.paid)}</td>
-                  <td className="px-3 py-2">{formatEgp(r.expenses)}</td>
-                  <td className="px-3 py-2">{formatEgp(r.remaining)}</td>
-                  <td className="px-3 py-2">{formatEgp(r.profit)}</td>
+                  <td data-label="العميل" className="px-3 py-2 text-foreground-muted">{r.clientName}</td>
+                  <td data-label="قيمة العقد" className="px-3 py-2">{formatEgp(r.contractValue)}</td>
+                  <td data-label="النهائية" className="px-3 py-2">{formatEgp(r.finalContractValue)}</td>
+                  <td data-label="المدفوع" className="px-3 py-2">{formatEgp(r.paid)}</td>
+                  <td data-label="المصروفات" className="px-3 py-2">{formatEgp(r.expenses)}</td>
+                  <td data-label="المتبقي" className="px-3 py-2">{formatEgp(r.remaining)}</td>
+                  <td data-label="الربح" className="px-3 py-2">{formatEgp(r.profit)}</td>
                 </tr>
               ))}
             </tbody>
@@ -654,7 +654,7 @@ function SimpleTable({
 }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+      <table className={`w-full text-sm ${head.length > 3 ? "stack-table" : ""}`}>
         <thead>
           <tr className="border-b border-border text-right text-foreground-muted">
             {head.map((h) => (
@@ -675,7 +675,7 @@ function SimpleTable({
           {rows.map((r, i) => (
             <tr key={i} className="border-b border-border last:border-0">
               {r.map((cell, j) => (
-                <td key={j} className="px-3 py-2">
+                <td key={j} data-title={j === 0 || undefined} data-label={head[j]} className="px-3 py-2">
                   {cell}
                 </td>
               ))}

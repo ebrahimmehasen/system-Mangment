@@ -16,7 +16,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090d",
+  themeColor: "#0f1117",
+  // Draw under the notch and home indicator; the shell pads itself with safe-area insets.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

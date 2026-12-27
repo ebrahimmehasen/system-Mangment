@@ -10,7 +10,7 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-60 shrink-0 flex-col border-l border-border bg-surface p-4 md:flex">
+    <aside className="hidden w-60 shrink-0 flex-col border-l border-border bg-surface p-4 pt-[max(1rem,env(safe-area-inset-top))] md:flex">
       <Link
         href="/dashboard"
         className="mb-6 flex items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface-2"

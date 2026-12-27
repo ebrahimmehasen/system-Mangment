@@ -146,7 +146,7 @@ export default async function EmployeeTasksPage({
             <h2 className="text-base font-semibold">طلبات الفروردة اللي بعتها</h2>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="stack-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-right text-foreground-muted">
                   <th className="px-4 py-3 font-medium">المهمة</th>
@@ -157,11 +157,11 @@ export default async function EmployeeTasksPage({
               <tbody>
                 {myForwardRequests.map((r) => (
                   <tr key={r.id} className="border-b border-border last:border-0">
-                    <td className="px-4 py-3">{r.task.title}</td>
-                    <td className="px-4 py-3 text-foreground-muted">
+                    <td data-title className="px-4 py-3">{r.task.title}</td>
+                    <td data-label="لمين" className="px-4 py-3 text-foreground-muted">
                       {r.toUser.name || r.toUser.email}
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-label="الحالة" className="px-4 py-3">
                       <Badge tone={FORWARD_STATUS_TONE[r.status]}>
                         {FORWARD_STATUS_LABELS[r.status]}
                       </Badge>

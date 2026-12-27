@@ -151,7 +151,7 @@ export default async function DashboardPage() {
             <h2 className="mb-3 text-sm font-semibold text-foreground-muted">
               نظرة مالية (بالجنيه المصري)
             </h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
               <StatCard
                 label="إجمالي قيمة المشاريع (بعد الخصم)"
                 value={formatEgp(data.financial.totalFinalContractValue)}

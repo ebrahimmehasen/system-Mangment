@@ -54,7 +54,7 @@ export default async function TargetClientProfilePage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/target-clients" className="text-sm text-accent hover:underline">
+            <Link href="/target-clients" className="tap-expand text-sm text-accent hover:underline">
               العملاء المستهدفون
             </Link>
             <span className="text-foreground-muted">/</span>

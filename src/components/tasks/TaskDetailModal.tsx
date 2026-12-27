@@ -5,10 +5,10 @@ import { Modal } from "@/components/ui/Modal";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { SelectField, TextField } from "@/components/ui/Field";
-import { formatDateTime, utcToZonedInput } from "@/lib/datetime";
+import { formatDateTime, utcToZonedInput, ymdInTz } from "@/lib/datetime";
 import { TASK_STATUS_LABELS, type TaskStatus } from "@/lib/services/tasks";
 import { TaskPriorityBadge } from "./TaskPriorityBadge";
-import { updateTaskDetailsAction, type TaskDetail } from "@/server/task-actions";
+import { moveTaskToDayAction, updateTaskDetailsAction, type TaskDetail } from "@/server/task-actions";
 
 /** The initial fetch (on the click that opens this) is owned by the caller
  * (TaskCard), which stays effect-free; the edit-and-save form below is
@@ -21,6 +21,7 @@ export function TaskDetailModal({
   error,
   detail,
   canEdit = false,
+  canMove = false,
   projects = [],
   onSaved,
 }: {
@@ -30,6 +31,7 @@ export function TaskDetailModal({
   error: string | null;
   detail: TaskDetail | null;
   canEdit?: boolean;
+  canMove?: boolean;
   projects?: { id: string; name: string }[];
   onSaved?: () => void;
 }) {
@@ -43,6 +45,16 @@ export function TaskDetailModal({
     setSaveError(null);
     startSaving(async () => {
       const res = await updateTaskDetailsAction(detail.id, formData);
+      if (res.error) setSaveError(res.error);
+      else onSaved?.();
+    });
+  }
+
+  function move(ymd: string | null) {
+    if (!detail) return;
+    setSaveError(null);
+    startSaving(async () => {
+      const res = await moveTaskToDayAction(detail.id, ymd);
       if (res.error) setSaveError(res.error);
       else onSaved?.();
     });
@@ -109,6 +121,31 @@ export function TaskDetailModal({
               )}
             </div>
           </div>
+
+          {canMove && (
+            // Phones cannot drag a card to another day's column.
+            <div className="flex items-end gap-2 border-t border-border pt-3 md:hidden">
+              <div className="flex-1">
+                <TextField
+                  key={String(detail.dueDate)}
+                  id="td-move"
+                  type="date"
+                  label="نقل ليوم"
+                  min={ymdInTz(new Date())}
+                  defaultValue={detail.dueDate ? ymdInTz(new Date(detail.dueDate)) : ""}
+                  disabled={saving}
+                />
+              </div>
+              <Button
+                variant="secondary"
+                disabled={saving}
+                onClick={() => move((document.getElementById("td-move") as HTMLInputElement).value || null)}
+              >
+                {saving ? "جارٍ النقل…" : "نقل"}
+              </Button>
+            </div>
+          )}
+          {saveError && !canEdit && <p className="text-sm text-danger">{saveError}</p>}
 
           {canEdit && (
             <form

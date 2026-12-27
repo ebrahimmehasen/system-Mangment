@@ -62,7 +62,7 @@ export default async function CompanyAccountPage() {
             <p className="mb-2 text-xs text-foreground-muted">
               حركة العملات الأجنبية (بالمبلغ الأصلي):
             </p>
-            <table className="w-full text-sm">
+            <table className="stack-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-right text-foreground-muted">
                   <th className="px-3 py-2 font-medium">العملة</th>
@@ -73,11 +73,11 @@ export default async function CompanyAccountPage() {
               <tbody>
                 {s.byCurrency.map((c) => (
                   <tr key={c.currency} className="border-b border-border last:border-0">
-                    <td className="px-3 py-2">{c.currency}</td>
-                    <td className="px-3 py-2 text-foreground-muted">
+                    <td data-title className="px-3 py-2">{c.currency}</td>
+                    <td data-label="مودع" className="px-3 py-2 text-foreground-muted">
                       {c.depositsOriginal} {c.currency}
                     </td>
-                    <td className="px-3 py-2 text-foreground-muted">
+                    <td data-label="مسحوب" className="px-3 py-2 text-foreground-muted">
                       {c.withdrawalsOriginal} {c.currency}
                     </td>
                   </tr>
@@ -94,7 +94,7 @@ export default async function CompanyAccountPage() {
           <h2 className="text-base font-semibold">الحركات ({entries.length})</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">التاريخ</th>
@@ -118,24 +118,24 @@ export default async function CompanyAccountPage() {
               )}
               {entries.map((e) => (
                 <tr key={e.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="التاريخ" className="px-4 py-3 text-foreground-muted">
                     {dateFmt.format(e.date)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="النوع" className="px-4 py-3">
                     <Badge tone={e.direction === "deposit" ? "success" : "danger"}>
                       {e.direction === "deposit" ? "إيداع" : "سحب"}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     {formatOriginalWithEgp(e.amountOriginal, e.currency, e.amountEgp)}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="السبب" className="px-4 py-3 text-foreground-muted">
                     {e.reason || "—"}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="سجّلها" className="px-4 py-3 text-foreground-muted">
                     {e.creator?.name || e.creator?.email || "—"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-actions className="px-4 py-3">
                     <DeleteEntryButton
                       entryId={e.id}
                       label={`${e.direction === "deposit" ? "إيداع" : "سحب"} ${formatEgp(e.amountEgp)}`}

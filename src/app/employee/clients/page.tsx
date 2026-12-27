@@ -44,7 +44,7 @@ export default async function EmployeeClientSubmissionsPage() {
           <h2 className="text-base font-semibold">طلباتي ({submissions.length})</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">اسم العميل</th>
@@ -63,14 +63,14 @@ export default async function EmployeeClientSubmissionsPage() {
               )}
               {submissions.map((s) => (
                 <tr key={s.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3">{s.name}</td>
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">{s.name}</td>
+                  <td data-label="الحالة" className="px-4 py-3">
                     <Badge tone={STATUS_TONE[s.status]}>{STATUS_LABELS[s.status]}</Badge>
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+                  <td data-label="تاريخ الإرسال" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                     {dateFmt.format(s.createdAt)}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="ملاحظة الأدمن" className="px-4 py-3 text-foreground-muted">
                     {s.status === "rejected" ? s.rejectionReason || "—" : "—"}
                   </td>
                 </tr>

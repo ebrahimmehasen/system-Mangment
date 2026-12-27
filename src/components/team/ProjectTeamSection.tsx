@@ -70,7 +70,7 @@ export function ProjectTeamSection({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="stack-table w-full text-sm">
           <thead>
             <tr className="border-b border-border text-right text-foreground-muted">
               <th className="px-4 py-3 font-medium">الاسم</th>
@@ -159,16 +159,16 @@ function AssignmentRow({ assignment }: { assignment: TeamMember }) {
 
   return (
     <tr className="border-b border-border last:border-0 align-top">
-      <td className="px-4 py-3">{assignment.name}</td>
-      <td className="px-4 py-3">
+      <td data-title className="px-4 py-3">{assignment.name}</td>
+      <td data-label="الدور" className="px-4 py-3">
         <Badge tone={assignment.role === "supervisor" ? "accent" : "neutral"}>
           {ROLE_LABEL[assignment.role]}
         </Badge>
       </td>
-      <td className="px-4 py-3 text-foreground-muted">
+      <td data-label="تاريخ التعيين" className="px-4 py-3 text-foreground-muted">
         {dateFmt.format(new Date(assignment.assignedAt))}
       </td>
-      <td className="px-4 py-3">
+      <td data-actions className="px-4 py-3">
         <button
           type="button"
           onClick={remove}

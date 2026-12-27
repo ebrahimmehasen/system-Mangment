@@ -18,6 +18,7 @@ export function TaskDayColumn({
   quickAddDueDate,
   tone,
   dropYmd,
+  className = "",
 }: {
   ymd: string;
   todayYmd: string;
@@ -34,6 +35,7 @@ export function TaskDayColumn({
   /** Makes the column a drag-and-drop target: a dropped card gets this due day
    * ("YYYY-MM-DD"), or no due date for null. Omit for a non-droppable column. */
   dropYmd?: string | null;
+  className?: string;
 }) {
   const router = useRouter();
   const [over, setOver] = useState(false);
@@ -72,9 +74,9 @@ export function TaskDayColumn({
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false);
       }}
       onDrop={onDrop}
-      className={`flex w-72 shrink-0 flex-col rounded-lg border bg-surface transition-colors ${
+      className={`flex w-72 shrink-0 snap-start flex-col rounded-lg border bg-surface transition-colors ${
         over ? "border-accent bg-accent/5" : "border-border"
-      } ${moving ? "opacity-70" : ""}`}
+      } ${moving ? "opacity-70" : ""} max-md:w-[85vw] ${className}`}
     >
       <div className="flex items-center justify-between border-b border-border px-3 py-2.5">
         <div>

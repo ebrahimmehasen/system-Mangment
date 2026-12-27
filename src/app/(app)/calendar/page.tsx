@@ -157,7 +157,7 @@ export default async function CalendarPage({
     if (sp.types) params.set("types", sp.types);
     if (sp.project) params.set("project", sp.project);
     if (d !== selectedDay) params.set("day", d);
-    return `/calendar?${params.toString()}`;
+    return `/calendar?${params.toString()}${d !== selectedDay ? "#day" : ""}`;
   };
 
   return (
@@ -192,12 +192,12 @@ export default async function CalendarPage({
               <Link
                 key={d}
                 href={dayHref(d)}
-                className={`flex min-h-20 flex-col gap-1 border-b border-l border-border p-1.5 text-right sm:min-h-24 ${
+                className={`flex min-h-20 flex-col gap-1 border-b border-l border-border p-1.5 text-right max-md:min-h-14 max-md:items-center sm:min-h-24 ${
                   inMonth ? "" : "opacity-40"
                 } ${isSelected ? "bg-accent/5" : "hover:bg-surface-2/50"}`}
               >
                 <span
-                  className={`self-end text-xs ${
+                  className={`text-xs max-md:text-sm md:self-end ${
                     isToday
                       ? "flex h-5 w-5 items-center justify-center rounded-full bg-accent text-accent-foreground"
                       : "text-foreground-muted"
@@ -205,7 +205,12 @@ export default async function CalendarPage({
                 >
                   {Number(d.slice(8, 10))}
                 </span>
-                <div className="flex flex-col gap-0.5">
+                <div className="flex gap-1 md:hidden" aria-label={dayEvents.length ? `${dayEvents.length} أحداث` : undefined}>
+                  {shown.map((e) => (
+                    <span key={e.id} className={`h-1.5 w-1.5 rounded-full ${toneClasses[e.tone]}`} style={{ background: "currentColor" }} />
+                  ))}
+                </div>
+                <div className="flex flex-col gap-0.5 max-md:hidden">
                   {shown.map((e) => (
                     <span
                       key={e.id}
@@ -226,7 +231,7 @@ export default async function CalendarPage({
       </Card>
 
       {selectedDay && (
-        <Card>
+        <Card id="day" className="scroll-mt-20">
           <h2 className="mb-3 text-base font-semibold">
             أحداث يوم{" "}
             {new Intl.DateTimeFormat("ar-EG", {

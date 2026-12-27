@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/auth";
 import { getActiveAlerts } from "@/lib/get-alerts";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
+import { BottomNav } from "@/components/layout/BottomNav";
 
 export default async function AppLayout({
   children,
@@ -14,12 +15,13 @@ export default async function AppLayout({
   const alerts = await getActiveAlerts(user.id);
 
   return (
-    <div className="flex min-h-screen w-full">
+    <div className="flex min-h-dvh w-full">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar user={user} alerts={alerts} />
-        <main className="flex-1 overflow-x-hidden p-4 md:p-6">{children}</main>
+        <main className="app-main flex-1 overflow-x-hidden p-4 md:p-6">{children}</main>
       </div>
+      <BottomNav portal="admin" userName={user.name || user.email} />
     </div>
   );
 }

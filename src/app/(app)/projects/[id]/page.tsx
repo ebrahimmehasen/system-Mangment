@@ -109,7 +109,7 @@ export default async function ProjectDetailsPage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2 text-sm">
-            <Link href="/projects" className="text-accent hover:underline">
+            <Link href="/projects" className="tap-expand text-accent hover:underline">
               المشاريع
             </Link>
             <span className="text-foreground-muted">/</span>
@@ -171,7 +171,7 @@ export default async function ProjectDetailsPage({
       {/* Financial summary */}
       <Card>
         <h2 className="mb-4 text-base font-semibold">الملخّص المالي (بالجنيه المصري)</h2>
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {financialRows.map((r) => (
             <div key={r.label} className="rounded-md border border-border bg-surface-2 p-3">
               <dt className="text-xs text-foreground-muted">{r.label}</dt>
@@ -215,7 +215,7 @@ export default async function ProjectDetailsPage({
           <FileUploader projectId={project.id} />
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">اسم الملف</th>
@@ -236,18 +236,18 @@ export default async function ProjectDetailsPage({
               )}
               {project.files.map((file) => (
                 <tr key={file.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3">{file.fileName}</td>
-                  <td className="px-4 py-3 text-foreground-muted">PDF</td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-title className="px-4 py-3">{file.fileName}</td>
+                  <td data-label="النوع" className="px-4 py-3 text-foreground-muted">PDF</td>
+                  <td data-label="الحجم" className="px-4 py-3 text-foreground-muted">
                     {formatFileSize(file.fileSize)}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="رفعه" className="px-4 py-3 text-foreground-muted">
                     {file.uploader?.name || file.uploader?.email || "—"}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="التاريخ" className="px-4 py-3 text-foreground-muted">
                     {dateFmt.format(file.createdAt)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-actions className="px-4 py-3">
                     <div className="flex gap-3">
                       <a
                         href={`/api/projects/${project.id}/files/${file.id}`}
@@ -287,7 +287,7 @@ export default async function ProjectDetailsPage({
           />
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">التاريخ</th>
@@ -308,14 +308,14 @@ export default async function ProjectDetailsPage({
               )}
               {project.payments.map((p) => (
                 <tr key={p.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 text-foreground-muted">{dateFmt.format(p.date)}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="التاريخ" className="px-4 py-3 text-foreground-muted">{dateFmt.format(p.date)}</td>
+                  <td data-title className="px-4 py-3">
                     {formatOriginalWithEgp(p.amountOriginal, p.currency, p.amountEgp)}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">{p.method || "—"}</td>
-                  <td className="px-4 py-3 text-foreground-muted">{p.referenceNumber || "—"}</td>
-                  <td className="px-4 py-3 text-foreground-muted">{p.notes || "—"}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="الطريقة" className="px-4 py-3 text-foreground-muted">{p.method || "—"}</td>
+                  <td data-label="رقم مرجعي" className="px-4 py-3 text-foreground-muted">{p.referenceNumber || "—"}</td>
+                  <td data-label="ملاحظات" className="px-4 py-3 text-foreground-muted">{p.notes || "—"}</td>
+                  <td data-actions className="px-4 py-3">
                     <PaymentReversalCell payment={p} reversed={reversed.get(p.id)} />
                   </td>
                 </tr>
@@ -340,7 +340,7 @@ export default async function ProjectDetailsPage({
           />
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">التاريخ</th>
@@ -360,13 +360,13 @@ export default async function ProjectDetailsPage({
               )}
               {project.expenses.map((e) => (
                 <tr key={e.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3 text-foreground-muted">{dateFmt.format(e.date)}</td>
-                  <td className="px-4 py-3">{e.category.name}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="التاريخ" className="px-4 py-3 text-foreground-muted">{dateFmt.format(e.date)}</td>
+                  <td data-label="التصنيف" className="px-4 py-3">{e.category.name}</td>
+                  <td data-title className="px-4 py-3">
                     {formatOriginalWithEgp(e.amountOriginal, e.currency, e.amountEgp)}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">{e.description || "—"}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="الوصف" className="px-4 py-3 text-foreground-muted">{e.description || "—"}</td>
+                  <td data-actions className="px-4 py-3">
                     <DeleteExpenseButton expenseId={e.id} />
                   </td>
                 </tr>

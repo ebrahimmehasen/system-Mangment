@@ -37,6 +37,7 @@ export function TaskBoard<T extends BoardTask>({
       <TaskDayColumn ymd={todayYmd} todayYmd={todayYmd} titleOverride="بدون موعد"
         count={noDate.length}
         dropYmd={null}
+        className="max-md:order-last"
       >
         {noDate.map(renderTask)}
       </TaskDayColumn>

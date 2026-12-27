@@ -192,6 +192,7 @@ export function TaskCard({
         error={error}
         detail={detail}
         canEdit={canEditDetails}
+        canMove={canMove && !done}
         projects={projects}
         onSaved={() => {
           fetchDetail();

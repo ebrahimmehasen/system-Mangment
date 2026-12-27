@@ -80,7 +80,7 @@ export default async function AuditLogsPage({
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">التاريخ والوقت</th>
@@ -101,13 +101,13 @@ export default async function AuditLogsPage({
               )}
               {logs.map((log) => (
                 <tr key={log.id} className="border-b border-border align-top last:border-0">
-                  <td className="px-4 py-3 text-foreground-muted whitespace-nowrap">
+                  <td data-label="التاريخ والوقت" className="px-4 py-3 text-foreground-muted whitespace-nowrap">
                     {dtFmt.format(log.createdAt)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="المستخدم" className="px-4 py-3">
                     {log.user?.name || log.user?.email || "—"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     <Badge
                       tone={
                         log.action.includes("deleted")
@@ -120,13 +120,13 @@ export default async function AuditLogsPage({
                       {actionLabel(log.action)}
                     </Badge>
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="النوع" className="px-4 py-3 text-foreground-muted">
                     {entityLabel(log.entity)}
                   </td>
-                  <td dir="ltr" className="px-4 py-3 text-right font-mono text-xs text-foreground-muted">
+                  <td data-label="المعرّف" dir="ltr" className="px-4 py-3 text-right font-mono text-xs text-foreground-muted">
                     {log.entityId ? log.entityId.slice(0, 8) : "—"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-actions className="px-4 py-3">
                     {log.oldValue || log.newValue ? (
                       <details className="max-w-md">
                         <summary className="cursor-pointer text-accent">عرض</summary>

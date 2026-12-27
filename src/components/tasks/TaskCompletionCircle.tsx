@@ -19,7 +19,7 @@ export function TaskCompletionCircle({
       disabled={disabled}
       title={title}
       aria-label={done ? "إعادة فتح المهمة" : "إتمام المهمة"}
-      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors disabled:opacity-50 ${disabled ? "cursor-not-allowed" : ""} ${
+      className={`tap-expand flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors disabled:opacity-50 ${disabled ? "cursor-not-allowed" : ""} ${
         done ? "border-success bg-success text-white" : "border-border hover:border-accent"
       }`}
     >

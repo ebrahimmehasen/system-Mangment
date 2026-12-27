@@ -51,7 +51,7 @@ export function MeetingsTable({
 }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+      <table className="stack-table w-full text-sm">
         <thead>
           <tr className="border-b border-border text-right text-foreground-muted">
             <th className="px-4 py-3 font-medium">الموعد</th>
@@ -75,21 +75,21 @@ export function MeetingsTable({
           )}
           {meetings.map((m) => (
             <tr key={m.id} className="border-b border-border align-top last:border-0">
-              <td className="px-4 py-3 whitespace-nowrap text-foreground-muted">
+              <td data-label="الموعد" className="px-4 py-3 whitespace-nowrap text-foreground-muted">
                 {formatDateTime(m.meetingAt)}
                 {m.durationMinutes ? ` · ${m.durationMinutes}د` : ""}
               </td>
-              <td className="px-4 py-3">
+              <td data-title className="px-4 py-3">
                 {m.title}
                 {m.location && (
                   <div className="text-xs text-foreground-muted">{m.location}</div>
                 )}
               </td>
-              <td className="px-4 py-3 text-foreground-muted">
+              <td data-label="النوع" className="px-4 py-3 text-foreground-muted">
                 {MEETING_TYPE_LABELS[m.type as MeetingType] ?? m.type}
               </td>
               {showContext && (
-                <td className="px-4 py-3 text-foreground-muted">
+                <td data-label="مرتبط بـ" className="px-4 py-3 text-foreground-muted">
                   {m.project ? (
                     <Link href={`/projects/${m.project.id}`} className="text-accent hover:underline">
                       {m.project.name}
@@ -103,7 +103,7 @@ export function MeetingsTable({
                   )}
                 </td>
               )}
-              <td className="px-4 py-3">
+              <td data-label="الحالة" className="px-4 py-3">
                 {m.status === "scheduled" ? (
                   <MeetingStatusChanger meetingId={m.id} current={m.status} />
                 ) : (
@@ -112,7 +112,7 @@ export function MeetingsTable({
                   </Badge>
                 )}
               </td>
-              <td className="px-4 py-3">
+              <td data-actions className="px-4 py-3">
                 <div className="flex items-center gap-3">
                   <MeetingFormModal
                     mode="edit"

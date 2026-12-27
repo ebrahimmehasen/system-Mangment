@@ -40,21 +40,21 @@ export function NotificationBell({ alerts }: { alerts: Alert[] }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label="التنبيهات"
-        className="relative rounded-md p-2 text-foreground-muted hover:bg-surface-2 hover:text-foreground"
+        className="relative inline-flex min-w-11 items-center justify-center rounded-md p-2 text-foreground-muted hover:bg-surface-2 hover:text-foreground"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
           <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M13.7 21a2 2 0 0 1-3.4 0" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         {visible.length > 0 && (
-          <span className="absolute -left-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">
+          <span className="absolute left-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">
             {visible.length > 9 ? "9+" : visible.length}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute left-0 z-40 mt-2 max-h-96 w-80 overflow-y-auto rounded-md border border-border bg-surface shadow-lg">
+        <div className="absolute left-0 z-40 mt-2 max-h-96 w-80 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-md border border-border bg-surface shadow-lg">
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <span className="text-sm font-semibold">التنبيهات</span>
             <Link
@@ -85,7 +85,7 @@ export function NotificationBell({ alerts }: { alerts: Alert[] }) {
                     type="button"
                     onClick={() => dismiss(a.key)}
                     aria-label="إخفاء"
-                    className="text-xs text-foreground-muted hover:text-foreground"
+                    className="min-w-11 text-xs text-foreground-muted hover:text-foreground"
                   >
                     ✕
                   </button>

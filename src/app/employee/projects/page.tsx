@@ -36,7 +36,7 @@ export default async function EmployeeProjectsPage() {
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">المشروع</th>
@@ -58,15 +58,15 @@ export default async function EmployeeProjectsPage() {
                 const p = byProject.get(a.project.id);
                 return (
                   <tr key={a.id} className="border-b border-border last:border-0">
-                    <td className="px-4 py-3">{a.project.name}</td>
-                    <td className="px-4 py-3 text-foreground-muted">{a.project.client.name}</td>
-                    <td className="px-4 py-3">
+                    <td data-title className="px-4 py-3">{a.project.name}</td>
+                    <td data-label="العميل" className="px-4 py-3 text-foreground-muted">{a.project.client.name}</td>
+                    <td data-label="الدور" className="px-4 py-3">
                       <Badge tone={a.role === "supervisor" ? "accent" : "neutral"}>
                         {a.role === "supervisor" ? "مشرف" : "موظف"}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3 text-foreground-muted">{a.project.status}</td>
-                    <td className="px-4 py-3">{p ? formatEgp(p.net) : "—"}</td>
+                    <td data-label="حالة المشروع" className="px-4 py-3 text-foreground-muted">{a.project.status}</td>
+                    <td data-label="عمولتي/مستحقاتي" className="px-4 py-3">{p ? formatEgp(p.net) : "—"}</td>
                   </tr>
                 );
               })}

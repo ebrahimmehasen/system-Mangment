@@ -83,7 +83,7 @@ export default async function ClientProfilePage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Link href="/clients" className="text-sm text-accent hover:underline">
+            <Link href="/clients" className="tap-expand text-sm text-accent hover:underline">
               العملاء
             </Link>
             <span className="text-foreground-muted">/</span>
@@ -129,7 +129,7 @@ export default async function ClientProfilePage({
       {/* Financial summary */}
       <Card>
         <h2 className="mb-4 text-base font-semibold">الملخّص المالي (بالجنيه المصري)</h2>
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {rows.map((r) => (
             <div
               key={r.label}
@@ -159,7 +159,7 @@ export default async function ClientProfilePage({
           />
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-y border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">اسم المشروع</th>
@@ -181,7 +181,7 @@ export default async function ClientProfilePage({
               )}
               {client.projects.map((p) => (
                 <tr key={p.id} className="border-b border-border last:border-0">
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     <Link
                       href={`/projects/${p.id}`}
                       className="text-accent hover:underline"
@@ -189,13 +189,13 @@ export default async function ClientProfilePage({
                       {p.name}
                     </Link>
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="الحالة" className="px-4 py-3">
                     <Badge>{p.status}</Badge>
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="تاريخ البداية" className="px-4 py-3 text-foreground-muted">
                     {p.startDate ? dateFmt.format(p.startDate) : "—"}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="تاريخ التسليم المتوقع" className="px-4 py-3 text-foreground-muted">
                     {p.expectedDeliveryDate
                       ? dateFmt.format(p.expectedDeliveryDate)
                       : "—"}

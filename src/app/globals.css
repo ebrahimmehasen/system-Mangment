@@ -127,3 +127,180 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Keep clear of notches and system bars inside the mobile app. Zero in a browser tab. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.app-header {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Card padding sits in the components layer so a p-0 on the card wins over it. */
+@layer components {
+  .card {
+    padding: 1rem;
+  }
+  @media (min-width: 768px) {
+    .card {
+      padding: 1.5rem;
+    }
+  }
+}
+
+/* ───────────────────────── Phones ─────────────────────────
+ * The system is also shown inside a mobile app, so below 768px it behaves
+ * like one: fixed header and bottom bar, 44px tap targets, tables as cards.
+ */
+@media screen and (max-width: 767.98px) {
+  @layer base {
+    button,
+    select,
+    summary,
+    textarea,
+    input:not([type="checkbox"], [type="radio"], [type="hidden"]) {
+      min-height: 44px;
+    }
+    summary {
+      align-content: center;
+    }
+    a.rounded-md,
+    main li a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overscroll-behavior-y: none;
+  }
+  button,
+  a,
+  summary,
+  select {
+    touch-action: manipulation;
+  }
+  button:active:not(:disabled),
+  a:active {
+    opacity: 0.65;
+  }
+
+  /* iOS zooms the page into any field smaller than 16px. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    max-width: 100%;
+  }
+  /* Let fields shrink inside form grids on the narrowest phones. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .app-main {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+  .modal-panel {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+  /* Give the screen to the form while the keyboard is up. */
+  body:has(input:not([type="checkbox"], [type="radio"]):focus, textarea:focus) .bottom-nav {
+    display: none;
+  }
+
+  /* A small control with a finger-sized tap area. */
+  .tap-expand {
+    position: relative;
+    min-height: 0;
+  }
+  .tap-expand::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+  }
+
+  /* Tables read as cards: the title cell on top, then "label … value" lines. */
+  .stack-table,
+  .stack-table tbody {
+    display: block;
+  }
+  .stack-table thead {
+    display: none;
+  }
+  .stack-table tr {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+  }
+  .stack-table td {
+    display: flow-root;
+    padding: 0.3rem 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    float: right;
+    margin-left: 1rem;
+    color: var(--foreground-muted);
+  }
+  .stack-table td[data-title] {
+    order: -1;
+    text-align: right;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .stack-table td[data-title]::before {
+    content: none;
+  }
+  .stack-table td[data-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+    text-align: right;
+  }
+  .stack-table td[data-title] a,
+  .stack-table td[data-actions] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .stack-table td[colspan] {
+    padding: 2rem 0;
+    text-align: center;
+  }
+  /* Report tables sort from their header, so keep it as a row of buttons. */
+  .stack-table[data-sortable] thead {
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+  .stack-table[data-sortable] thead tr {
+    flex-flow: row wrap;
+    gap: 0 1.25rem;
+    border: 0;
+  }
+  .stack-table[data-sortable] th {
+    padding: 0;
+  }
+  .stack-table[data-sortable] th:not(:has(a)) {
+    display: none;
+  }
+  .stack-table[data-sortable] th a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

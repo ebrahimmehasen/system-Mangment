@@ -70,7 +70,7 @@ export default async function EmployeesPage({
 
       <Card className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="stack-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">الاسم</th>
@@ -101,7 +101,7 @@ export default async function EmployeesPage({
                   key={e.id}
                   className="border-b border-border last:border-0 hover:bg-surface-2/50"
                 >
-                  <td className="px-4 py-3">
+                  <td data-title className="px-4 py-3">
                     <Link
                       href={`/employees/${e.id}`}
                       className="text-accent hover:underline"
@@ -109,28 +109,28 @@ export default async function EmployeesPage({
                       {e.name}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="المؤهل / الوظيفة" className="px-4 py-3 text-foreground-muted">
                     {e.qualification || "—"}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="الدولة" className="px-4 py-3 text-foreground-muted">
                     {e.country || "—"}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="المحافظة" className="px-4 py-3 text-foreground-muted">
                     {e.governorate || "—"}
                   </td>
-                  <td
+                  <td data-label="الهاتف"
                     dir="ltr"
                     className="px-4 py-3 text-right text-foreground-muted"
                   >
                     {e.phone || "—"}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="التقييم" className="px-4 py-3 text-foreground-muted">
                     {e.rating && e.rating > 0 ? `${e.rating} / 10` : "—"}
                   </td>
-                  <td className="px-4 py-3 text-foreground-muted">
+                  <td data-label="المشاريع" className="px-4 py-3 text-foreground-muted">
                     {e._count.assignments}
                   </td>
-                  <td className="px-4 py-3">
+                  <td data-label="الحالة" className="px-4 py-3">
                     <Badge tone={e.status === "active" ? "success" : "neutral"}>
                       {e.status === "active" ? "نشط" : "مؤرشف"}
                     </Badge>

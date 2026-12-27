@@ -9,7 +9,7 @@ const STEP = 28;
 export function BoardScroller({ children }: { children: ReactNode }) {
   return (
     <div
-      className="no-scrollbar flex gap-3 overflow-x-auto pb-2"
+      className="no-scrollbar flex gap-3 overflow-x-auto pb-2 max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:px-4"
       onDragOver={(e) => {
         const box = e.currentTarget.getBoundingClientRect();
         if (e.clientX < box.left + EDGE) e.currentTarget.scrollBy({ left: -STEP });

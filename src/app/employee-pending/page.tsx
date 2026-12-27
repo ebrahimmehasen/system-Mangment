@@ -13,9 +13,13 @@ export default async function EmployeePendingPage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const profile = await prisma.user.findUnique({ where: { id: user.id } });
+  const profile = await prisma.user.findUnique({
+    where: { id: user.id },
+    include: { employeeProfile: { select: { status: true } } },
+  });
   // An admin who lands here by mistake belongs in the real app.
   if (profile?.role === "admin") redirect("/dashboard");
+  if (profile?.employeeProfile?.status === "active") redirect("/employee");
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4">
@@ -34,10 +38,9 @@ export default async function EmployeePendingPage() {
           </h1>
         </div>
         <Card>
-          <h2 className="mb-2 text-base font-semibold">بوابة الموظفين قريبًا</h2>
+          <h2 className="mb-2 text-base font-semibold">حسابك غير مفعّل</h2>
           <p className="text-sm text-foreground-muted">
-            حسابك جاهز، لكن بوابة الموظفين لسه قيد التجهيز. هتقدر تدخل عليها هنا لما تكون
-            متاحة.
+            حسابك مش مربوط بملف موظف نشط. لو ده غلط، تواصل مع الإدارة.
           </p>
           <form action={signOutAction} className="mt-6">
             <Button type="submit" variant="secondary" className="w-full">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -16,7 +16,7 @@ export default async function ExpensesPage({
 }: {
   searchParams: Promise<{ type?: string; page?: string }>;
 }) {
-  await requireUser();
+  await requireAdmin();
   const sp = await searchParams;
   const type = sp.type === "project" || sp.type === "company" ? sp.type : undefined;
   const page = Math.max(1, Number(sp.page) || 1);

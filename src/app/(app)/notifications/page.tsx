@@ -1,10 +1,10 @@
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { getActiveAlerts } from "@/lib/get-alerts";
 import { Card } from "@/components/ui/Card";
 import { NotificationsList } from "./NotificationsList";
 
 export default async function NotificationsPage() {
-  const user = await requireUser();
+  const user = await requireAdmin();
   const alerts = await getActiveAlerts(user.id);
 
   return (

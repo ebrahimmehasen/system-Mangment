@@ -16,7 +16,9 @@ export async function GET() {
     return NextResponse.json({ error: "غير مصرّح" }, { status: 401 });
   }
 
-  const employee = await prisma.employee.findUnique({ where: { userId: user.id } });
+  const employee = await prisma.employee.findUnique({
+    where: { userId: user.id, status: "active" },
+  });
   if (!employee) {
     return NextResponse.json({ error: "الحساب غير مربوط بملف موظف" }, { status: 404 });
   }

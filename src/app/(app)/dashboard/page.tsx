@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Prisma } from "@prisma/client";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { StatCard } from "@/components/ui/StatCard";
@@ -14,7 +14,7 @@ import { AgendaWidget } from "@/components/dashboard/AgendaWidget";
 import { CashFlowChart } from "@/components/dashboard/CashFlowChart";
 
 export default async function DashboardPage() {
-  const user = await requireUser();
+  const user = await requireAdmin();
 
   const [
     projects,
@@ -175,7 +175,7 @@ export default async function DashboardPage() {
               <StatCard
                 label="صافي التدفق النقدي"
                 value={formatEgp(data.financial.netCashFlow)}
-                hint="الإيرادات المحصّلة − مصروفات الشركة"
+                hint="الإيرادات المحصّلة − كل المصروفات"
                 tone={
                   Number(data.financial.netCashFlow) >= 0 ? "success" : "danger"
                 }

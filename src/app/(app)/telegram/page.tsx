@@ -1,10 +1,10 @@
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { formatDateTime } from "@/lib/datetime";
 import { TelegramLinkCard } from "@/components/telegram/TelegramLinkCard";
 
 export default async function TelegramPage() {
-  const user = await requireUser();
+  const user = await requireAdmin();
   const link = await prisma.telegramLink.findUnique({
     where: { userId: user.id },
     select: { chatId: true, linkedAt: true },

@@ -23,7 +23,7 @@ export interface DashboardData {
     totalExpenses: string; // project + company
     totalProjectExpenses: string;
     totalCompanyExpenses: string;
-    netCashFlow: string; // نقطة 0: income transactions - company expenses
+    netCashFlow: string; // income transactions - all expenses (project + company)
     totalOutstanding: string; // sum of positive remaining
     totalDiscounts: string;
   };
@@ -96,9 +96,7 @@ export function computeDashboard(input: {
       totalExpenses: totalExpenses.toFixed(2),
       totalProjectExpenses: input.totalProjectExpenses.toFixed(2),
       totalCompanyExpenses: input.totalCompanyExpenses.toFixed(2),
-      netCashFlow: input.totalIncomeTransactions
-        .minus(input.totalCompanyExpenses)
-        .toFixed(2),
+      netCashFlow: input.totalIncomeTransactions.minus(totalExpenses).toFixed(2),
       totalOutstanding: outstanding.toFixed(2),
       totalDiscounts: totalDiscounts.toFixed(2),
     },

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { utcToZonedInput, ymdInTz, zonedInputToUtc } from "@/lib/datetime";
@@ -23,7 +23,7 @@ export default async function TasksPage({
 }: {
   searchParams: Promise<{ tab?: string; status?: string; from?: string; project?: string; user?: string }>;
 }) {
-  const me = await requireUser();
+  const me = await requireAdmin();
   const sp = await searchParams;
 
   const tab = sp.tab === "mine" ? "mine" : "all";

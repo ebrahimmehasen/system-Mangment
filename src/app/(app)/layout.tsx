@@ -1,5 +1,4 @@
-import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { getActiveAlerts } from "@/lib/get-alerts";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
@@ -9,9 +8,9 @@ export default async function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const user = await requireUser();
-  // Employee-portal accounts (Phase 5) don't get the admin panel.
-  if (user.role !== "admin") redirect("/employee");
+  // Pages repeat this check: a layout redirect does not stop the page itself
+  // from rendering and sending its data in the response.
+  const user = await requireAdmin();
   const alerts = await getActiveAlerts(user.id);
 
   return (

@@ -1,4 +1,4 @@
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -8,7 +8,7 @@ import { CompanyAccountForms } from "./CompanyAccountForms";
 import { DeleteEntryButton } from "./DeleteEntryButton";
 
 export default async function CompanyAccountPage() {
-  await requireUser();
+  await requireAdmin();
 
   const entries = await prisma.companyAccountEntry.findMany({
     orderBy: [{ date: "desc" }, { createdAt: "desc" }],

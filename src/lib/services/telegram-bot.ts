@@ -2,6 +2,7 @@ import "server-only";
 
 import { createHash, randomBytes } from "node:crypto";
 import { prisma } from "@/lib/db/prisma";
+import { ACTIVE_ACCOUNT_WHERE } from "@/lib/services/account-access";
 import { ymdInTz, zonedInputToUtc } from "@/lib/datetime";
 import { compareTasks, lateSinceYmd, shiftYmd } from "@/lib/services/tasks";
 import {
@@ -95,7 +96,7 @@ export async function handleBotMessage(chatId: string, text: string): Promise<st
   if (command === "start" && arg) return linkChat(chatId, arg);
 
   const link = await prisma.telegramLink.findUnique({
-    where: { chatId },
+    where: { chatId, user: ACTIVE_ACCOUNT_WHERE },
     include: { user: { select: { id: true, name: true } } },
   });
   if (!link) return command === "help" ? HELP : NOT_LINKED;
@@ -127,7 +128,7 @@ export async function handleBotMessage(chatId: string, text: string): Promise<st
 
 async function linkChat(chatId: string, code: string): Promise<string> {
   const pending = await prisma.telegramLink.findFirst({
-    where: { codeHash: hashLinkCode(code), codeExpiresAt: { gt: new Date() } },
+    where: { codeHash: hashLinkCode(code), codeExpiresAt: { gt: new Date() }, user: ACTIVE_ACCOUNT_WHERE },
   });
   if (!pending) return "كود الربط غير صحيح أو انتهت صلاحيته. اطلب رابط جديد من النظام.";
 

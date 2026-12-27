@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db/prisma";
+import { ACTIVE_ACCOUNT_WHERE } from "@/lib/services/account-access";
 import { buildDigest } from "@/lib/services/telegram-bot";
 import { sendTelegramMessage } from "@/lib/telegram";
 
@@ -11,7 +12,7 @@ export async function GET(request: NextRequest) {
   }
 
   const links = await prisma.telegramLink.findMany({
-    where: { chatId: { not: null } },
+    where: { chatId: { not: null }, user: ACTIVE_ACCOUNT_WHERE },
     include: { user: { select: { id: true, name: true } } },
   });
 

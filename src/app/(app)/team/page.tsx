@@ -1,4 +1,4 @@
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -8,7 +8,7 @@ import { AddAdminForm } from "./AddAdminForm";
 import { ChangePasswordForm } from "./ChangePasswordForm";
 
 export default async function TeamPage() {
-  const me = await requireUser();
+  const me = await requireAdmin();
   const users = await prisma.user.findMany({
     where: { role: "admin" },
     orderBy: { createdAt: "asc" },

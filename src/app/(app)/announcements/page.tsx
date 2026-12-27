@@ -1,4 +1,4 @@
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { formatDateTime } from "@/lib/datetime";
@@ -6,7 +6,7 @@ import { AnnouncementFormModal } from "./AnnouncementFormModal";
 import { DeleteAnnouncementButton } from "./DeleteAnnouncementButton";
 
 export default async function AnnouncementsPage() {
-  await requireUser();
+  await requireAdmin();
 
   const announcements = await prisma.announcement.findMany({
     orderBy: { createdAt: "desc" },

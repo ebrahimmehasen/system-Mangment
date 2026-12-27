@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { formatEgp, formatCurrency } from "@/lib/money";
@@ -25,7 +25,7 @@ export default async function ReportsPage({
 }: {
   searchParams: Promise<SP>;
 }) {
-  const user = await requireUser();
+  const user = await requireAdmin();
   const sp = (await searchParams) as ReportsParams & SP;
   const [d, chartData, adv, ops, presetRows] = await Promise.all([
     getReportsData(sp),

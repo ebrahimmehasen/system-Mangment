@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { formatDate } from "@/lib/datetime";
@@ -55,7 +55,7 @@ const CATEGORIES: { title: string; items: ReportLink[] }[] = [
 ];
 
 export default async function ReportsCenterPage() {
-  const user = await requireUser();
+  const user = await requireAdmin();
 
   const presetRows = await prisma.reportPreset.findMany({
     where: { userId: user.id },

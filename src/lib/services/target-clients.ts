@@ -17,6 +17,14 @@ export const TARGET_CLIENT_STATUS_LABELS: Record<string, string> = {
 
 export const WHATSAPP_MESSAGE_MAX = 2000;
 
+/** One-tap WhatsApp follow-ups; the label is what gets written in the timeline. */
+export const WHATSAPP_UPDATES: Record<string, string> = {
+  sent: "بعتله على الواتساب، مستني رد",
+  replied: "رد على الواتساب",
+  no_reply: "مردش على الواتساب",
+  not_interested: "رد على الواتساب ومش مهتم",
+};
+
 /** Digits for a wa.me link, or null when it is not a mobile number (landlines have no WhatsApp). */
 export function toWhatsappNumber(raw: string | null | undefined): string | null {
   const digits = (raw ?? "").replace(/\D/g, "").replace(/^00/, "");

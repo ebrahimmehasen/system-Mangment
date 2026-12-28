@@ -15,6 +15,7 @@ import {
 } from "@/lib/storage";
 import {
   WHATSAPP_MESSAGE_MAX,
+  WHATSAPP_UPDATES,
   parseTargetClientForm,
   toTargetClientData,
   type TargetClientFormValues,
@@ -402,7 +403,11 @@ export async function addTargetClientActivityAction(
   }
 
   const kind = formData.get("kind") === "report" ? "report" : "note";
-  const body = String(formData.get("body") ?? "").trim();
+  const whatsappUpdate = String(formData.get("whatsappUpdate") ?? "");
+  const isWhatsappUpdate = Object.hasOwn(WHATSAPP_UPDATES, whatsappUpdate);
+  const body = isWhatsappUpdate
+    ? WHATSAPP_UPDATES[whatsappUpdate]
+    : String(formData.get("body") ?? "").trim();
   const file = formData.get("file");
 
   let fileKey: string | null = null;
@@ -432,6 +437,13 @@ export async function addTargetClientActivityAction(
         fileName,
       },
     });
+    // Any follow-up means the message went out, so take it off the "ready to send" list.
+    if (isWhatsappUpdate) {
+      await tx.targetClient.updateMany({
+        where: { id: targetClientId, whatsappSentAt: null },
+        data: { whatsappSentAt: new Date() },
+      });
+    }
     await writeAuditLog(
       {
         userId: user.id,

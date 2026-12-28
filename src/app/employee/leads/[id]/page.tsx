@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { APP_TZ } from "@/lib/datetime";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -48,7 +49,7 @@ export default async function EmployeeLeadDetailPage({
   // An employee may only see a lead that's open to claim or one they hold.
   if (!isMine && !isAvailable) notFound();
 
-  const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+  const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short", timeZone: APP_TZ });
   const socialLinks = (lead.socialLinks as Record<string, string> | null) ?? null;
 
   return (

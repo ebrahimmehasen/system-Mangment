@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
+import { APP_TZ } from "@/lib/datetime";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -46,7 +47,7 @@ export default async function TargetClientProfilePage({
   });
   if (!targetClient) notFound();
 
-  const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+  const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short", timeZone: APP_TZ });
   const updateAction = updateTargetClientAction.bind(null, targetClient.id);
   const socialLinks = (targetClient.socialLinks as Record<string, string> | null) ?? null;
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
+import { APP_TZ } from "@/lib/datetime";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
@@ -45,7 +46,7 @@ export default async function WhatsappMessagesPage({
   const page = Math.min(totalPages, Math.max(1, Number(sp.page) || 1));
   const shown = inTab.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+  const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short", timeZone: APP_TZ });
   const makeHref = (t: Tab, p = 1) => `/target-clients/messages?tab=${t}${p > 1 ? `&page=${p}` : ""}`;
 
   return (

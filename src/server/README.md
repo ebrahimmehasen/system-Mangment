@@ -17,7 +17,7 @@ Since Phase 5 (employee-portal logins), `src/lib/auth.ts` exports two guards:
   when the action is genuinely meant to be callable by an employee: it's
   self-service (changing your own password, your own reminders), or it has
   its own internal ownership/role check narrowing what an employee can
-  touch (e.g. `resetUserPasswordAction`, the target-client claim/activity
+  touch (e.g. `issueTempPasswordAction`, the target-client claim/activity
   actions, reminder ownership via `canActOnReminder`).
 - `requireAdmin()` — rejects anyone whose `role !== "admin"`. Use this for
   everything else. Every mutating Server Action in this directory is

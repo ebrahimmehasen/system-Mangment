@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/Badge";
 import { ResetPasswordModal } from "@/components/auth/ResetPasswordModal";
 import { DeleteAdminButton } from "@/components/auth/DeleteAdminButton";
 import { AddAdminForm } from "./AddAdminForm";
-import { ChangePasswordForm } from "./ChangePasswordForm";
 
 export default async function TeamPage() {
   const me = await requireAdmin();
@@ -66,10 +65,12 @@ export default async function TeamPage() {
                   <td data-label="الدور" className="px-4 py-3">{u.role}</td>
                   <td data-label="أُضيف في" className="px-4 py-3">{dateFmt.format(u.createdAt)}</td>
                   <td data-actions className="px-4 py-3">
-                    {me.isSuperAdmin && u.id !== me.id ? (
+                    {u.id !== me.id && !u.isSuperAdmin ? (
                       <div className="flex flex-wrap items-center gap-2">
                         <ResetPasswordModal userId={u.id} label={u.name || u.email} />
-                        <DeleteAdminButton userId={u.id} label={u.name || u.email} />
+                        {me.isSuperAdmin && (
+                          <DeleteAdminButton userId={u.id} label={u.name || u.email} />
+                        )}
                       </div>
                     ) : (
                       "—"
@@ -85,14 +86,6 @@ export default async function TeamPage() {
       <Card>
         <h2 className="mb-4 text-base font-semibold">إضافة مشرف جديد</h2>
         <AddAdminForm />
-      </Card>
-
-      <Card>
-        <h2 className="mb-1 text-base font-semibold">تغيير كلمة المرور</h2>
-        <p className="mb-4 text-sm text-foreground-muted">
-          غيّر كلمة مرور حسابك ({me.email}).
-        </p>
-        <ChangePasswordForm />
       </Card>
     </div>
   );

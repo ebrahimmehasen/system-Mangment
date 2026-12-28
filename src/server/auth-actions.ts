@@ -7,6 +7,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { requireUser, requireAdmin } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { writeAuditLog } from "@/lib/audit";
+import { generateTempPassword } from "@/lib/temp-password";
 
 export interface ActionState {
   error?: string;
@@ -78,56 +79,32 @@ export async function changePasswordAction(
   return { success: "تم تغيير كلمة المرور بنجاح." };
 }
 
-export interface ResetPasswordState {
+export interface TempPasswordState {
   error?: string;
-  success?: string;
+  login?: string;
+  password?: string;
 }
 
 /**
- * Admin-privileged password reset for *someone else's* account — no current
- * password required (unlike changePasswordAction, which is self-service).
- * Permission rule (Phase 5 matrix): any admin may reset an employee's
- * password; only the super admin may reset another admin's password.
+ * Gives someone else's account a generated password and returns it once; it
+ * is never stored or logged. Any admin may do this for an employee or another
+ * admin, but never for the super admin: that would hand over their powers.
  */
-export async function resetUserPasswordAction(
-  targetUserId: string,
-  _prev: ResetPasswordState,
-  formData: FormData,
-): Promise<ResetPasswordState> {
-  const actingUser = await requireUser();
+export async function issueTempPasswordAction(targetUserId: string): Promise<TempPasswordState> {
+  const actingUser = await requireAdmin();
 
   if (targetUserId === actingUser.id) {
-    return { error: 'استخدم نموذج "تغيير كلمة المرور" لتغيير كلمة مرورك أنت.' };
-  }
-
-  // Only an admin may reset someone ELSE's password at all — an employee
-  // can never do this, not even for another employee (matrix: "تغيير باسورد
-  // موظف: ✅ أي أدمن ❌ موظف"). The admin-vs-admin super-admin check below
-  // narrows it further once we know the caller is at least an admin.
-  if (actingUser.role !== "admin") {
-    return { error: "غير مصرّح لك بتغيير كلمة مرور مستخدم تاني." };
-  }
-
-  const newPassword = String(formData.get("newPassword") ?? "");
-  const confirmPassword = String(formData.get("confirmPassword") ?? "");
-  if (newPassword.length < 8) {
-    return { error: "كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل." };
-  }
-  if (newPassword !== confirmPassword) {
-    return { error: "كلمة المرور الجديدة وتأكيدها غير متطابقين." };
+    return { error: "غيّر كلمة مرور حسابك من الإعدادات." };
   }
 
   const target = await prisma.user.findUnique({ where: { id: targetUserId } });
   if (!target) return { error: "المستخدم غير موجود." };
-
-  if (target.role === "admin" && !actingUser.isSuperAdmin) {
-    return { error: "فقط السوبر أدمن يقدر يغيّر كلمة مرور مشرف تاني." };
+  if (target.isSuperAdmin) {
+    return { error: "السوبر أدمن بس اللي يغيّر كلمة مرور حسابه." };
   }
 
-  const admin = createAdminClient();
-  const { error } = await admin.auth.admin.updateUserById(targetUserId, {
-    password: newPassword,
-  });
+  const password = generateTempPassword();
+  const { error } = await createAdminClient().auth.admin.updateUserById(targetUserId, { password });
   if (error) {
     return { error: `تعذّر تغيير كلمة المرور: ${error.message}` };
   }
@@ -139,7 +116,7 @@ export async function resetUserPasswordAction(
     entityId: targetUserId,
   });
 
-  return { success: `تم تغيير كلمة مرور ${target.name ?? target.email}.` };
+  return { login: target.email, password };
 }
 
 /**

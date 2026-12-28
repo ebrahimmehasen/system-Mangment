@@ -3,13 +3,9 @@
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
-import { TextField } from "@/components/ui/Field";
-import {
-  resetUserPasswordAction,
-  type ResetPasswordState,
-} from "@/server/auth-actions";
+import { issueTempPasswordAction, type TempPasswordState } from "@/server/auth-actions";
 
-/** Admin-privileged "reset someone else's password" — no current password needed. */
+/** Admin gives someone else's account a generated password, shown once. */
 export function ResetPasswordModal({
   userId,
   label,
@@ -18,80 +14,85 @@ export function ResetPasswordModal({
   /** Display name/email shown in the modal title, e.g. the employee's or admin's name. */
   label: string;
 }) {
-  const action = resetUserPasswordAction.bind(null, userId);
   const [open, setOpen] = useState(false);
-  const [state, setState] = useState<ResetPasswordState>({});
+  const [state, setState] = useState<TempPasswordState>({});
+  const [copied, setCopied] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  function formAction(formData: FormData) {
-    startTransition(async () => {
-      const result = await action(state, formData);
-      setState(result);
-    });
+  function issue() {
+    startTransition(async () => setState(await issueTempPasswordAction(userId)));
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(
+        `اسم المستخدم: ${state.login}\nكلمة المرور: ${state.password}`,
+      );
+      setCopied(true);
+    } catch {
+      setState({ ...state, error: "النسخ مش متاح هنا. حدد كلمة المرور وانسخها بنفسك." });
+    }
   }
 
   function close() {
     setOpen(false);
     setState({});
+    setCopied(false);
   }
 
   return (
     <>
-      <Button variant="ghost" onClick={() => setOpen(true)}>
-        إعادة تعيين كلمة المرور
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        باسورد مؤقت
       </Button>
 
-      <Modal open={open} onClose={close} title={`إعادة تعيين كلمة مرور ${label}`}>
-        {state.success ? (
-          <div className="flex flex-col gap-4">
-            <p className="rounded-md bg-success/10 px-3 py-2 text-sm text-success">
-              {state.success}
-            </p>
-            <div className="flex justify-start">
-              <Button type="button" onClick={close}>
-                تم
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <form action={formAction} className="flex flex-col gap-4">
-            <TextField
-              id={`reset-pw-${userId}`}
-              name="newPassword"
-              type="password"
-              label="كلمة المرور الجديدة (8 أحرف على الأقل)"
-              dir="ltr"
-              minLength={8}
-              autoComplete="new-password"
-              required
-            />
-            <TextField
-              id={`reset-pw-confirm-${userId}`}
-              name="confirmPassword"
-              type="password"
-              label="تأكيد كلمة المرور الجديدة"
-              dir="ltr"
-              minLength={8}
-              autoComplete="new-password"
-              required
-            />
-
-            {state.error && (
-              <p className="rounded-md bg-danger/10 px-3 py-2 text-sm text-danger">
-                {state.error}
+      <Modal open={open} onClose={close} title={`باسورد مؤقت لحساب ${label}`}>
+        <div className="flex flex-col gap-4">
+          {state.password ? (
+            <>
+              <dl className="flex flex-col gap-3 rounded-md border border-border bg-surface-2 p-3">
+                <div>
+                  <dt className="text-xs text-foreground-muted">اسم المستخدم</dt>
+                  <dd dir="ltr" className="mt-0.5 select-all break-all text-right text-sm">
+                    {state.login}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-foreground-muted">كلمة المرور</dt>
+                  <dd dir="ltr" className="mt-0.5 select-all text-right font-mono text-lg">
+                    {state.password}
+                  </dd>
+                </div>
+              </dl>
+              <p className="text-sm text-warning">
+                انسخها دلوقتي، مش هتظهر تاني بعد ما تقفل. صاحب الحساب يقدر يغيّرها من الإعدادات.
               </p>
-            )}
+            </>
+          ) : (
+            <p className="text-sm text-foreground-muted">
+              السيستم هيعمل كلمة مرور جديدة، والقديمة هتقف على طول.
+            </p>
+          )}
 
-            <div className="mt-2 flex justify-start gap-2">
-              <Button type="submit" disabled={pending}>
-                {pending ? "جارٍ الحفظ…" : "تغيير كلمة المرور"}
+          {state.error && (
+            <p className="rounded-md bg-danger/10 px-3 py-2 text-sm text-danger">{state.error}</p>
+          )}
+
+          <div className="flex justify-start gap-2">
+            {state.password ? (
+              <Button type="button" onClick={copy}>
+                {copied ? "اتنسخت" : "نسخ"}
               </Button>
-              <Button type="button" variant="ghost" onClick={close}>
-                إلغاء
+            ) : (
+              <Button type="button" onClick={issue} disabled={pending}>
+                {pending ? "جارٍ الإنشاء…" : "اعمل باسورد جديد"}
               </Button>
-            </div>
-          </form>
-        )}
+            )}
+            <Button type="button" variant="ghost" onClick={close}>
+              {state.password ? "تم" : "إلغاء"}
+            </Button>
+          </div>
+        </div>
       </Modal>
     </>
   );

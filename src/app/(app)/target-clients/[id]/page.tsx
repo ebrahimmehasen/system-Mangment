@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { APP_TZ } from "@/lib/datetime";
+import { getLeadActors } from "@/lib/lead-actors";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -46,6 +47,7 @@ export default async function TargetClientProfilePage({
     },
   });
   if (!targetClient) notFound();
+  const { activityBy, sentBy } = await getLeadActors([targetClient.id]);
 
   const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short", timeZone: APP_TZ });
   const updateAction = updateTargetClientAction.bind(null, targetClient.id);
@@ -128,6 +130,7 @@ export default async function TargetClientProfilePage({
           message={targetClient.whatsappMessage}
           number={toWhatsappNumber(socialLinks?.whatsapp)}
           sentAt={targetClient.whatsappSentAt && dateFmt.format(targetClient.whatsappSentAt)}
+          sentBy={sentBy.get(targetClient.id)}
         />
       </Card>
 
@@ -165,7 +168,7 @@ export default async function TargetClientProfilePage({
                     {ACTIVITY_KIND_LABELS[a.kind]}
                   </Badge>
                   <span className="text-xs text-foreground-muted">
-                    {a.employee?.name ?? "أدمن"} — {dateFmt.format(a.createdAt)}
+                    {a.employee?.name ?? activityBy.get(a.id) ?? "أدمن"} — {dateFmt.format(a.createdAt)}
                   </span>
                 </div>
                 <DeleteActivityButton activityId={a.id} />

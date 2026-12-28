@@ -13,12 +13,14 @@ export function WhatsappMessageForm({
   message,
   number,
   sentAt,
+  sentBy,
 }: {
   targetClientId: string;
   message: string | null;
   /** Digits for wa.me; null when the lead has no mobile number. */
   number: string | null;
   sentAt: string | null;
+  sentBy?: string;
 }) {
   const [text, setText] = useState(message ?? "");
   const [saved, setSaved] = useState(message ?? "");
@@ -62,7 +64,10 @@ export function WhatsappMessageForm({
         </Button>
         {sentAt && (
           <>
-            <Badge tone="success">اتفتحت للإرسال {sentAt}</Badge>
+            <Badge tone="success">
+              اتفتحت للإرسال {sentAt}
+              {sentBy && ` — ${sentBy}`}
+            </Badge>
             <Button variant="ghost" onClick={() => save(false)} disabled={pending}>
               مابعتهاش
             </Button>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { APP_TZ } from "@/lib/datetime";
+import { getLeadActors } from "@/lib/lead-actors";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Pagination } from "@/components/ui/Pagination";
@@ -45,6 +46,7 @@ export default async function WhatsappMessagesPage({
   const totalPages = Math.max(1, Math.ceil(inTab.length / PAGE_SIZE));
   const page = Math.min(totalPages, Math.max(1, Number(sp.page) || 1));
   const shown = inTab.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const { sentBy } = await getLeadActors(shown.map((l) => l.id));
 
   const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short", timeZone: APP_TZ });
   const makeHref = (t: Tab, p = 1) => `/target-clients/messages?tab=${t}${p > 1 ? `&page=${p}` : ""}`;
@@ -102,6 +104,7 @@ export default async function WhatsappMessagesPage({
             message={l.whatsappMessage}
             number={l.number}
             sentAt={l.whatsappSentAt && dateFmt.format(l.whatsappSentAt)}
+            sentBy={sentBy.get(l.id)}
           />
         </Card>
       ))}

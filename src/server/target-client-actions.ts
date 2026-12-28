@@ -249,6 +249,21 @@ export async function saveWhatsappMessageAction(
       },
       tx,
     );
+    if (sent) {
+      const activity = await tx.targetClientActivity.create({
+        data: { targetClientId, kind: "note", body: "فتح الرسالة في واتساب للإرسال" },
+      });
+      await writeAuditLog(
+        {
+          userId: user.id,
+          action: "created",
+          entity: "target_client_activity",
+          entityId: targetClientId,
+          newValue: { kind: "note", activityId: activity.id },
+        },
+        tx,
+      );
+    }
   });
 
   revalidatePath("/target-clients/messages");
@@ -427,7 +442,7 @@ export async function addTargetClientActivityAction(
   if (!body && !fileKey) return { error: "اكتب ملاحظة أو ارفع ملفًا." };
 
   await prisma.$transaction(async (tx) => {
-    await tx.targetClientActivity.create({
+    const activity = await tx.targetClientActivity.create({
       data: {
         targetClientId,
         employeeId,
@@ -438,11 +453,13 @@ export async function addTargetClientActivityAction(
       },
     });
     // Any follow-up means the message went out, so take it off the "ready to send" list.
+    let markedSent = false;
     if (isWhatsappUpdate) {
-      await tx.targetClient.updateMany({
+      const { count } = await tx.targetClient.updateMany({
         where: { id: targetClientId, whatsappSentAt: null },
         data: { whatsappSentAt: new Date() },
       });
+      markedSent = count > 0;
     }
     await writeAuditLog(
       {
@@ -450,7 +467,12 @@ export async function addTargetClientActivityAction(
         action: "created",
         entity: "target_client_activity",
         entityId: targetClientId,
-        newValue: { kind, hasFile: !!fileKey },
+        newValue: {
+          kind,
+          hasFile: !!fileKey,
+          activityId: activity.id,
+          ...(markedSent ? { whatsappSent: true } : {}),
+        },
       },
       tx,
     );

@@ -37,11 +37,13 @@ function backWithErrors(
   };
 }
 
-function snapshot(t: { companyName: string; website: string | null; companySize: string | null; status: string }) {
+function snapshot(t: { companyName: string; website: string | null; sizeLevel: number | null; employeeCount: number | null; branches: string | null; status: string }) {
   return {
     companyName: t.companyName,
     website: t.website,
-    companySize: t.companySize,
+    sizeLevel: t.sizeLevel,
+    employeeCount: t.employeeCount,
+    branches: t.branches,
     status: t.status,
   };
 }

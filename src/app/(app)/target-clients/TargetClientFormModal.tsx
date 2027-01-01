@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { TextField, TextAreaField, SelectField } from "@/components/ui/Field";
-import { COMPANY_SIZE_OPTIONS, COMPANY_SIZE_OTHER } from "@/lib/services/target-clients";
+import { BRANCHES_LABELS, COMPANY_SIZE_LEVELS } from "@/lib/services/target-clients";
 import type { TargetClientActionState } from "@/server/target-client-actions";
 
 export interface TargetClientDefaults {
@@ -14,7 +14,12 @@ export interface TargetClientDefaults {
   instagram?: string;
   whatsapp?: string;
   website?: string | null;
+  sizeLevel?: number | null;
+  employeeCount?: number | null;
   companySize?: string | null;
+  industry?: string | null;
+  area?: string | null;
+  branches?: string | null;
   script?: string | null;
   notes?: string | null;
 }
@@ -45,11 +50,6 @@ export function TargetClientFormModal({
     (state.values?.[k] as string | undefined) ??
     (targetClient?.[k] != null ? String(targetClient[k]) : "") ??
     "";
-
-  const knownSize = (COMPANY_SIZE_OPTIONS as readonly string[]).includes(v("companySize"));
-  const [sizeChoice, setSizeChoice] = useState(
-    v("companySize") ? (knownSize ? v("companySize") : COMPANY_SIZE_OTHER) : "",
-  );
 
   const fe = state.fieldErrors ?? {};
 
@@ -121,29 +121,55 @@ export function TargetClientFormModal({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <SelectField
-              id="companySize"
-              name="companySize"
+              id="sizeLevel"
+              name="sizeLevel"
               label="حجم الشركة"
-              value={sizeChoice}
-              onChange={(e) => setSizeChoice(e.target.value)}
+              defaultValue={v("sizeLevel")}
+              error={fe.sizeLevel}
             >
               <option value="">— غير محدد —</option>
-              {COMPANY_SIZE_OPTIONS.map((s) => (
-                <option key={s} value={s}>
-                  {s}
+              {Object.entries(COMPANY_SIZE_LEVELS).map(([k, label]) => (
+                <option key={k} value={k}>
+                  {label}
                 </option>
               ))}
-              <option value={COMPANY_SIZE_OTHER}>{COMPANY_SIZE_OTHER}</option>
             </SelectField>
-            {sizeChoice === COMPANY_SIZE_OTHER && (
-              <TextField
-                id="companySizeOther"
-                name="companySizeOther"
-                label="حدد حجم الشركة"
-                defaultValue={knownSize ? "" : v("companySize")}
-                error={fe.companySizeOther}
-              />
-            )}
+            <TextField
+              id="employeeCount"
+              name="employeeCount"
+              type="number"
+              min={1}
+              label="عدد الموظفين (لو معروف، وهو اللي بيحدد الحجم)"
+              defaultValue={v("employeeCount")}
+              error={fe.employeeCount}
+            />
+            <TextField
+              id="industry"
+              name="industry"
+              label="المجال"
+              defaultValue={v("industry")}
+            />
+            <TextField id="area" name="area" label="المنطقة" defaultValue={v("area")} />
+            <SelectField
+              id="branches"
+              name="branches"
+              label="الفروع"
+              defaultValue={v("branches")}
+              error={fe.branches}
+            >
+              <option value="">— غير محدد —</option>
+              {Object.entries(BRANCHES_LABELS).map(([k, label]) => (
+                <option key={k} value={k}>
+                  {label}
+                </option>
+              ))}
+            </SelectField>
+            <TextField
+              id="companySize"
+              name="companySize"
+              label="عرفنا الحجم منين"
+              defaultValue={v("companySize")}
+            />
           </div>
 
           <TextAreaField

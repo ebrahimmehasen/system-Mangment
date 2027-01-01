@@ -6,7 +6,7 @@ import { getLeadActors } from "@/lib/lead-actors";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { TARGET_CLIENT_STATUS_LABELS, toWhatsappNumber } from "@/lib/services/target-clients";
+import { BRANCHES_LABELS, TARGET_CLIENT_STATUS_LABELS, companySizeLabel, toWhatsappNumber } from "@/lib/services/target-clients";
 import { updateTargetClientAction } from "@/server/target-client-actions";
 import { TargetClientFormModal } from "../TargetClientFormModal";
 import { TargetClientAdminActions } from "./TargetClientAdminActions";
@@ -68,9 +68,6 @@ export default async function TargetClientProfilePage({
             </Badge>
             {targetClient.hidden && <Badge tone="neutral">مخفي عن الموظفين</Badge>}
           </div>
-          {targetClient.companySize && (
-            <p className="mt-1 text-sm text-foreground-muted">{targetClient.companySize}</p>
-          )}
         </div>
         <div className="flex flex-wrap gap-2">
           <TargetClientFormModal
@@ -83,7 +80,12 @@ export default async function TargetClientProfilePage({
               instagram: socialLinks?.instagram ?? "",
               whatsapp: socialLinks?.whatsapp ?? "",
               website: targetClient.website,
+              sizeLevel: targetClient.sizeLevel,
+              employeeCount: targetClient.employeeCount,
               companySize: targetClient.companySize,
+              industry: targetClient.industry,
+              area: targetClient.area,
+              branches: targetClient.branches,
               script: targetClient.script,
               notes: targetClient.notes,
             }}
@@ -97,6 +99,12 @@ export default async function TargetClientProfilePage({
       <Card>
         <h2 className="mb-4 text-base font-semibold">بيانات الشركة</h2>
         <dl className="grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+          <Info label="حجم الشركة" value={companySizeLabel(targetClient)} />
+          <Info label="عدد الموظفين المنشور" value={targetClient.employeeCount?.toLocaleString("en-US")} />
+          <Info label="عرفنا الحجم منين" value={targetClient.companySize} />
+          <Info label="الفروع" value={targetClient.branches && BRANCHES_LABELS[targetClient.branches]} />
+          <Info label="المجال" value={targetClient.industry} />
+          <Info label="المنطقة" value={targetClient.area} />
           <Info label="أرقام التواصل" value={targetClient.contactPhones.join(" — ") || null} ltr />
           <Info label="الموقع الإلكتروني" value={targetClient.website} ltr />
           <Info label="فيسبوك" value={socialLinks?.facebook} ltr />

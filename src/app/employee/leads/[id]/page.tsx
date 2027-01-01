@@ -5,7 +5,7 @@ import { APP_TZ } from "@/lib/datetime";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { TARGET_CLIENT_STATUS_LABELS } from "@/lib/services/target-clients";
+import { TARGET_CLIENT_STATUS_LABELS, companySizeLabel } from "@/lib/services/target-clients";
 import { TargetClientActivityForm } from "@/components/target-clients/ActivityForm";
 import { ClaimLeadButton } from "./ClaimLeadButton";
 import { MarkResultButtons } from "./MarkResultButtons";
@@ -63,8 +63,8 @@ export default async function EmployeeLeadDetailPage({
           <h1 className="text-xl font-semibold">{lead.companyName}</h1>
           <Badge tone={STATUS_TONE[lead.status]}>{TARGET_CLIENT_STATUS_LABELS[lead.status]}</Badge>
         </div>
-        {lead.companySize && (
-          <p className="mt-1 text-sm text-foreground-muted">{lead.companySize}</p>
+        {companySizeLabel(lead) && (
+          <p className="mt-1 text-sm text-foreground-muted">{companySizeLabel(lead)}</p>
         )}
       </div>
 

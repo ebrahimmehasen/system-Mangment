@@ -5,8 +5,12 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Pagination } from "@/components/ui/Pagination";
 import {
+  BRANCHES_LABELS,
+  companySizeLabel,
   targetClientListWhere,
+  TARGET_CLIENT_ORDER,
   TARGET_CLIENT_STATUS_LABELS,
+  type TargetClientFilters,
 } from "@/lib/services/target-clients";
 import { createTargetClientAction } from "@/server/target-client-actions";
 import { TargetClientFormModal } from "./TargetClientFormModal";
@@ -25,22 +29,24 @@ const STATUS_TONE: Record<string, "neutral" | "success" | "warning" | "danger" |
 export default async function TargetClientsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; status?: string; page?: string }>;
+  searchParams: Promise<Partial<TargetClientFilters> & { page?: string }>;
 }) {
   await requireAdmin();
   const sp = await searchParams;
 
-  const q = (sp.q ?? "").trim();
-  const status = sp.status && sp.status in TARGET_CLIENT_STATUS_LABELS ? sp.status : undefined;
-  const page = Math.max(1, Number(sp.page) || 1);
+  const { page: rawPage, ...filters } = sp;
+  const page = Math.max(1, Number(rawPage) || 1);
+  const filtered = Object.values(filters).some(Boolean);
 
-  const where = targetClientListWhere(q, status);
+  const where = targetClientListWhere({ ...filters, q: filters.q ?? "" });
 
-  const [total, targetClients] = await Promise.all([
+  const [total, areas, industries, targetClients] = await Promise.all([
     prisma.targetClient.count({ where }),
+    prisma.targetClient.groupBy({ by: ["area"], where: { area: { not: null } }, orderBy: { area: "asc" } }),
+    prisma.targetClient.groupBy({ by: ["industry"], where: { industry: { not: null } }, orderBy: { industry: "asc" } }),
     prisma.targetClient.findMany({
       where,
-      orderBy: { createdAt: "desc" },
+      orderBy: TARGET_CLIENT_ORDER,
       skip: (page - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
       include: { claimedBy: { select: { name: true } } },
@@ -50,9 +56,7 @@ export default async function TargetClientsPage({
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   const makeHref = (p: number) => {
-    const params = new URLSearchParams();
-    if (q) params.set("q", q);
-    if (status) params.set("status", status);
+    const params = new URLSearchParams(Object.entries(filters).filter(([, v]) => v) as [string, string][]);
     if (p > 1) params.set("page", String(p));
     const qs = params.toString();
     return qs ? `/target-clients?${qs}` : "/target-clients";
@@ -80,7 +84,10 @@ export default async function TargetClientsPage({
         </div>
       </div>
 
-      <TargetClientsToolbar />
+      <TargetClientsToolbar
+        areas={areas.map((a) => a.area!)}
+        industries={industries.map((i) => i.industry!)}
+      />
 
       <Card className="p-0">
         <div className="overflow-x-auto">
@@ -89,6 +96,9 @@ export default async function TargetClientsPage({
               <tr className="border-b border-border text-right text-foreground-muted">
                 <th className="px-4 py-3 font-medium">اسم الشركة</th>
                 <th className="px-4 py-3 font-medium">حجم الشركة</th>
+                <th className="px-4 py-3 font-medium">المجال</th>
+                <th className="px-4 py-3 font-medium">المنطقة</th>
+                <th className="px-4 py-3 font-medium">الفروع</th>
                 <th className="px-4 py-3 font-medium">شغال عليه</th>
                 <th className="px-4 py-3 font-medium">الحالة</th>
                 <th className="px-4 py-3 font-medium">ظاهر للموظفين</th>
@@ -97,8 +107,8 @@ export default async function TargetClientsPage({
             <tbody>
               {targetClients.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-12 text-center text-foreground-muted">
-                    {q || status
+                  <td colSpan={8} className="px-4 py-12 text-center text-foreground-muted">
+                    {filtered
                       ? "لا توجد نتائج مطابقة."
                       : "لا يوجد عملاء مستهدفون بعد. ابدأ بإضافة عميل جديد."}
                   </td>
@@ -117,7 +127,12 @@ export default async function TargetClientsPage({
                       {t.companyName}
                     </Link>
                   </td>
-                  <td data-label="حجم الشركة" className="px-4 py-3 text-foreground-muted">{t.companySize || "—"}</td>
+                  <td data-label="حجم الشركة" className="px-4 py-3 text-foreground-muted">{companySizeLabel(t) || "—"}</td>
+                  <td data-label="المجال" className="px-4 py-3 text-foreground-muted">{t.industry || "—"}</td>
+                  <td data-label="المنطقة" className="px-4 py-3 text-foreground-muted">{t.area || "—"}</td>
+                  <td data-label="الفروع" className="px-4 py-3 text-foreground-muted">
+                    {t.branches ? BRANCHES_LABELS[t.branches] : "—"}
+                  </td>
                   <td data-label="شغال عليه" className="px-4 py-3 text-foreground-muted">
                     {t.claimedBy?.name || "—"}
                   </td>

@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db/prisma";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { TARGET_CLIENT_STATUS_LABELS } from "@/lib/services/target-clients";
+import { TARGET_CLIENT_ORDER, TARGET_CLIENT_STATUS_LABELS, companySizeLabel } from "@/lib/services/target-clients";
 
 const STATUS_TONE: Record<string, "neutral" | "success" | "warning" | "danger" | "accent"> = {
   available: "success",
@@ -29,7 +29,7 @@ export default async function EmployeeLeadsPage({
       tab === "mine"
         ? { claimedById: employee.id }
         : { status: "available", hidden: false },
-    orderBy: { createdAt: "desc" },
+    orderBy: TARGET_CLIENT_ORDER,
   });
 
   const tabHref = (t: string) => (t === "available" ? "/employee/leads" : "/employee/leads?tab=mine");
@@ -85,7 +85,7 @@ export default async function EmployeeLeadsPage({
                       {l.companyName}
                     </Link>
                   </td>
-                  <td data-label="حجم الشركة" className="px-4 py-3 text-foreground-muted">{l.companySize || "—"}</td>
+                  <td data-label="حجم الشركة" className="px-4 py-3 text-foreground-muted">{companySizeLabel(l) || "—"}</td>
                   <td data-label="الحالة" className="px-4 py-3">
                     <Badge tone={STATUS_TONE[l.status]}>{TARGET_CLIENT_STATUS_LABELS[l.status]}</Badge>
                   </td>
